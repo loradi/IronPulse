@@ -5,12 +5,12 @@ permalink: /
 
 # Watt + Weight
 
-Watt + Weight es tu compañero de entrenamiento de fuerza: genera rutinas automáticas ajustadas a tu nivel y objetivo, te guía set por set durante el entrenamiento, y usa la cámara de tu teléfono para contar repeticiones y avisarte de errores de forma en tiempo real.
+Watt + Weight is your strength training companion: it generates automatic routines tailored to your level and goal, guides you set by set through your workout, and uses your phone's camera to count reps and flag form issues in real time.
 
-## Soporte
+## Support
 
-¿Tenés una pregunta o encontraste un problema? Escribinos a [ldiego900@gmail.com](mailto:ldiego900@gmail.com).
+Have a question or ran into an issue? Email us at [ldiego900@gmail.com](mailto:ldiego900@gmail.com).
 
-## Privacidad
+## Privacy
 
-Leé la [Política de Privacidad](./privacy-policy/).
+Read the [Privacy Policy](./privacy-policy/).
