@@ -1,0 +1,163 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface": "#121317", "background": "#121317", "primary-fixed": "#caf300", "on-primary-fixed": "#171e00", "on-surface": "#e3e2e7" }, "spacing": { "margin-mobile": "16px" } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background text-on-surface"><main class="min-h-screen"><div class="flex flex-col w-full pb-xl">
+<!-- Profile Hero Section -->
+<div class="relative px-margin-mobile mb-lg">
+<div class="flex items-center gap-md">
+<div class="relative">
+<div class="w-24 h-24 rounded-full overflow-hidden bg-surface-container-highest ring-offset-2 ring-offset-background ring-2 ring-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a fit Hispanic male athlete in his early 30s, Alex Guerrero, wearing a black performance t-shirt. High-contrast cinematic lighting with subtle neon lime rim light. Background is a blurred high-end industrial gym setting with dark metal and sharp shadows. Modern sports photography style, sharp focus, 8k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYgHxM6BxXakA7s8XLsOfBlVVZ2kQ9IzdCduOnWPm2PtymsS-UsT6hp_6mlNvBHWiPgm0lGlzNYg9LM3ATHfaviJdBraDMzlSMDDqz_8FCTJqzkqKb1nyt2EM0TzcR1ZOz65WJ759s6jstev0S5YsZeIyiWE0FdyVsupbTDbjizKc_H2iJaENIS3uk0xsr6RMBwFxLvogh2_7hpN4oqWEIPILiMksySucMVGXh70evaKL6yj6df_TXWj7BNCueyyc8dVh8rwyDjGZQ"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary-fixed text-on-primary-fixed rounded-full p-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-primary-fixed mb-xs uppercase">Elite Member</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Alex Guerrero</h1>
+<p class="font-body-md text-body-md text-secondary-fixed-dim">London, UK • Since 2023</p>
+</div>
+</div>
+</div>
+<!-- Stats Bento Grid -->
+<div class="px-margin-mobile grid grid-cols-2 gap-md mb-xl">
+<div class="col-span-2 bg-surface-container rounded-xl p-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase">Total Volume</span>
+<span class="material-symbols-outlined text-primary-fixed">fitness_center</span>
+</div>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-lg text-display-lg text-on-surface">1.2</span>
+<span class="font-headline-md text-headline-md text-primary-fixed">M</span>
+<span class="font-body-md text-body-md text-secondary-fixed-dim ml-xs">kg lifted</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-md">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase block mb-sm">Workouts</span>
+<span class="font-headline-md text-headline-md text-on-surface block">142</span>
+<div class="mt-xs flex items-center text-primary-fixed gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-data-mono text-data-mono">+12%</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-md">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase block mb-sm">Streak</span>
+<span class="font-headline-md text-headline-md text-on-surface block">18 <small class="text-body-md text-secondary-fixed-dim">days</small></span>
+<div class="mt-xs flex items-center text-primary-fixed gap-1">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-data-mono text-data-mono">Personal Best</span>
+</div>
+</div>
+</div>
+<!-- My Progress Sparkline -->
+<div class="px-margin-mobile mb-xl">
+<div class="bg-surface-container rounded-xl p-md">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">My Progress</h3>
+<span class="font-label-caps text-label-caps text-primary-fixed uppercase">Last 30 Days</span>
+</div>
+<div class="h-24 w-full flex items-end gap-1">
+<!-- Minimal SVG Sparkline -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0 35 Q 10 32, 20 30 T 40 25 T 60 15 T 80 18 T 100 5" fill="none" stroke="#caf300" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<path d="M0 35 Q 10 32, 20 30 T 40 25 T 60 15 T 80 18 T 100 5 V 40 H 0 Z" fill="url(#grad)" opacity="0.1"></path>
+<defs>
+<lineargradient id="grad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#caf300;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#caf300;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<div class="flex justify-between mt-sm">
+<span class="font-data-mono text-data-mono text-secondary-fixed-dim">Oct 1</span>
+<span class="font-data-mono text-data-mono text-on-surface">+4.2kg Lean Mass</span>
+<span class="font-data-mono text-data-mono text-secondary-fixed-dim">Today</span>
+</div>
+</div>
+</div>
+<!-- Training Preferences -->
+<div class="px-margin-mobile mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md px-xs">Training Profile</h3>
+<div class="space-y-sm">
+<div class="flex justify-between items-center p-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary-fixed-dim">calendar_today</span>
+<span class="font-body-md text-body-md text-on-surface">Frequency</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary-fixed">4 DAYS / WEEK</span>
+</div>
+<div class="flex justify-between items-center p-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary-fixed-dim">target</span>
+<span class="font-body-md text-body-md text-on-surface">Primary Goal</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary-fixed">HYPERTROPHY</span>
+</div>
+<div class="flex justify-between items-center p-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary-fixed-dim">bolt</span>
+<span class="font-body-md text-body-md text-on-surface">Experience</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary-fixed">INTERMEDIATE</span>
+</div>
+</div>
+</div>
+<!-- Settings List -->
+<div class="px-margin-mobile">
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container">
+<button class="flex items-center justify-between p-md active:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface">person_outline</span>
+<span class="font-body-lg text-body-lg text-on-surface">Edit Profile</span>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-variant mx-md"></div>
+<button class="flex items-center justify-between p-md active:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface">settings</span>
+<span class="font-body-lg text-body-lg text-on-surface">App Settings</span>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-variant mx-md"></div>
+<button class="flex items-center justify-between p-md active:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface">notifications_none</span>
+<span class="font-body-lg text-body-lg text-on-surface">Notifications</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary-fixed"></span>
+<span class="material-symbols-outlined text-secondary-fixed-dim">chevron_right</span>
+</div>
+</button>
+<div class="h-[1px] bg-surface-variant mx-md"></div>
+<button class="flex items-center justify-between p-md active:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-md text-error">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-lg text-body-lg">Log Out</span>
+</div>
+</button>
+</div>
+<div class="mt-xl text-center">
+<p class="font-data-mono text-data-mono text-secondary-fixed-dim uppercase opacity-50">Watt + Weight v2.4.1</p>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for cards
+  document.querySelectorAll('.bg-surface-container, .bg-surface-container-low').forEach(card => {
+    card.addEventListener('touchstart', () => {
+      card.style.transform = 'scale(0.98)';
+      card.style.transition = 'transform 0.1s ease-out';
+    });
+    card.addEventListener('touchend', () => {
+      card.style.transform = 'scale(1)';
+    });
+  });
+</script></main></body></html>

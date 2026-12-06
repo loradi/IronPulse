@@ -40,6 +40,7 @@ struct DashboardView: View {
                 header
                 weekStrip
                 todaysCard
+                recoveryCard
                 metricsRow
                 progressChart
                 leanMassCard
@@ -114,13 +115,13 @@ struct DashboardView: View {
     private var todaysCard: some View {
         if profile.activeRoutine == nil {
             ContentUnavailableView(
-                "Sin rutina activa",
+                translated("Sin rutina activa"),
                 systemImage: "bolt.slash",
-                description: Text("Genera una rutina automatica o arma la tuya desde la tab Rutina.")
+                description: Text(translated("Genera una rutina automatica o arma la tuya desde la tab Rutina."))
             )
         } else if let day = todaysDay {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Hoy: \(day.title)").font(.wwHeadline)
+                Text(todayTitle(day.title)).font(.wwHeadline)
                 ForEach(day.exercises.sorted { $0.orderIndex < $1.orderIndex }) { ex in
                     HStack(spacing: 6) {
                         Text(ex.exercise.name)
@@ -140,15 +141,15 @@ struct DashboardView: View {
                     }
                     .buttonStyle(PrimarySportButtonStyle())
                 } else {
-                    Button("Iniciar ejercicios", action: startTodaysSession)
+                    Button(translated("Iniciar ejercicios"), action: startTodaysSession)
                         .buttonStyle(PrimarySportButtonStyle())
                 }
             }
             .ironCard()
         } else {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Descanso hoy").font(.wwHeadline)
-                Text("Hoy no hay ningun dia de la rutina asignado.")
+                Text(translated("Descanso hoy")).font(.wwHeadline)
+                Text(translated("Hoy no hay ningun dia de la rutina asignado."))
                     .font(.wwBody)
                     .foregroundStyle(Color.ironTextSecondary)
             }
@@ -167,6 +168,30 @@ struct DashboardView: View {
         .ironCard()
     }
 
+    private var recoveryCard: some View {
+        let groups = RecoveryStatusService.recentlyTrainedMuscleGroups(
+            in: profile.workoutLogs,
+            catalog: catalog
+        )
+        return VStack(alignment: .leading, spacing: 6) {
+            Label(recoveryTitle, systemImage: "heart.text.square")
+                .font(.wwHeadline)
+            if groups.isEmpty {
+                Text(recoveryReadyTitle)
+                    .font(.wwBody)
+                    .foregroundStyle(Color.ironAccent)
+            } else {
+                Text(recoveryRecentTitle(groups.map(\.displayName).joined(separator: ", ")))
+                    .font(.wwBody)
+                    .foregroundStyle(Color.ironTextSecondary)
+                Text(recoveryTipTitle)
+                    .font(.wwCaption)
+                    .foregroundStyle(Color.ironTextSecondary)
+            }
+        }
+        .ironCard()
+    }
+
     private func metric(_ title: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(value).font(.wwDataMono(22))
@@ -177,11 +202,11 @@ struct DashboardView: View {
     private var progressChart: some View {
         let points = WorkoutStatsService.dailyVolume(profile.workoutLogs)
         return VStack(alignment: .leading, spacing: 8) {
-            Text("Progreso (30 dias)").font(.wwHeadline)
+            Text(translated("Progreso (30 dias)")).font(.wwHeadline)
             Chart(points, id: \.date) { point in
-                AreaMark(x: .value("Dia", point.date), y: .value("Volumen", point.volumeKg))
+                AreaMark(x: .value(dayAxisLabel, point.date), y: .value(volumeAxisLabel, point.volumeKg))
                     .foregroundStyle(Color.ironAccent.opacity(0.2))
-                LineMark(x: .value("Dia", point.date), y: .value("Volumen", point.volumeKg))
+                LineMark(x: .value(dayAxisLabel, point.date), y: .value(volumeAxisLabel, point.volumeKg))
                     .foregroundStyle(Color.ironAccent)
             }
             .chartXAxis {
@@ -206,8 +231,8 @@ struct DashboardView: View {
             let displayDelta = system == .metric ? deltaKg : UnitSystem.kgToLbs(deltaKg)
             let unitSuffix = system == .metric ? "kg" : "lbs"
             VStack(alignment: .leading, spacing: 4) {
-                Text("Masa magra").font(.wwHeadline)
-                Text(String(format: "%.1f \(unitSuffix) (%@%.1f\(unitSuffix) desde que empezaste)", displayValue, displayDelta >= 0 ? "+" : "", displayDelta))
+                Text(translated("Masa magra")).font(.wwHeadline)
+                Text(leanMassChangeText(value: displayValue, delta: displayDelta, unit: unitSuffix))
                     .font(.wwBody)
                     .foregroundStyle(Color.ironTextSecondary)
             }
@@ -219,7 +244,7 @@ struct DashboardView: View {
     private var exerciseProgressSection: some View {
         if !trainedExercises.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Progreso por ejercicio").font(.wwHeadline)
+                Text(translated("Progreso por ejercicio")).font(.wwHeadline)
                 ForEach(trainedExercises) { exercise in
                     NavigationLink {
                         ExerciseProgressView(profile: profile, exercise: exercise)
@@ -243,7 +268,7 @@ struct DashboardView: View {
             WorkoutHistoryView(profile: profile)
         } label: {
             HStack {
-                Text("Ver historial de entrenamientos")
+                Text(translated("Ver historial de entrenamientos"))
                 Spacer()
                 Image(systemName: "chevron.right")
             }
@@ -264,8 +289,68 @@ struct DashboardView: View {
         String(localized: "dashboard.today_completed", defaultValue: "Completado hoy", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
     }
 
+    private func translated(_ key: String) -> String {
+        NSLocalizedString(
+            key,
+            tableName: nil,
+            bundle: AppLanguage.current.bundle,
+            value: key,
+            comment: ""
+        )
+    }
+
+    private func todayTitle(_ day: String) -> String {
+        String(format: translated("Hoy: %@"), locale: AppLanguage.current.locale, day)
+    }
+
     private var viewSummaryLabel: String {
         String(localized: "dashboard.view_summary", defaultValue: "Ver resumen", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var recoveryTitle: String {
+        String(localized: "recovery.title", defaultValue: "Recuperación", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var recoveryReadyTitle: String {
+        String(localized: "recovery.ready", defaultValue: "Listo para entrenar", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private func recoveryRecentTitle(_ groups: String) -> String {
+        String(
+            format: String(localized: "recovery.recent", defaultValue: "Entrenado en las últimas 48 h: %@", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale),
+            locale: AppLanguage.current.locale,
+            groups
+        )
+    }
+
+    private var recoveryTipTitle: String {
+        String(localized: "recovery.tip", defaultValue: "Considera otro grupo muscular hoy.", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var dayAxisLabel: String {
+        String(localized: "Dia", defaultValue: "Día", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var volumeAxisLabel: String {
+        String(localized: "Volumen", defaultValue: "Volumen", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private func leanMassChangeText(value: Double, delta: Double, unit: String) -> String {
+        let format = String(
+            localized: "dashboard.lean_mass_change",
+            defaultValue: "%.1f %@ (%@%.1f %@ desde que empezaste)",
+            bundle: AppLanguage.current.bundle,
+            locale: AppLanguage.current.locale
+        )
+        return String(
+            format: format,
+            locale: AppLanguage.current.locale,
+            value,
+            unit,
+            delta >= 0 ? "+" : "",
+            delta,
+            unit
+        )
     }
 }
 

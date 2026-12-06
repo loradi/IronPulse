@@ -11,7 +11,11 @@ final class UserProfile {
     var experienceLevel: ExperienceLevel
     var primaryGoal: PrimaryGoal
     var workoutDaysPerWeek: Int
+    var workoutDurationMinutes: Int = 45
     var preferredEquipment: [EquipmentType]
+    var favoriteExerciseIDs: [String] = []
+    var excludedExerciseIDs: [String] = []
+    var trainingNotes: String = ""
     var biologicalSex: BiologicalSex = BiologicalSex.notSet
     var createdAt: Date
     var photoData: Data?
@@ -24,6 +28,9 @@ final class UserProfile {
 
     @Relationship(deleteRule: .cascade, inverse: \WorkoutLog.profile)
     var workoutLogs: [WorkoutLog]
+
+    @Relationship(deleteRule: .cascade, inverse: \HealthWorkout.profile)
+    var healthWorkouts: [HealthWorkout]
 
     var activeRoutine: WorkoutRoutine? {
         routines.first { $0.isActive }
@@ -38,13 +45,18 @@ final class UserProfile {
         experienceLevel: ExperienceLevel = .beginner,
         primaryGoal: PrimaryGoal = .hypertrophy,
         workoutDaysPerWeek: Int = 3,
-        preferredEquipment: [EquipmentType] = [.bodyweight],
+        workoutDurationMinutes: Int = 45,
+        preferredEquipment: [EquipmentType] = [.fullGym],
+        favoriteExerciseIDs: [String] = [],
+        excludedExerciseIDs: [String] = [],
+        trainingNotes: String = "",
         biologicalSex: BiologicalSex = .notSet,
         createdAt: Date = Date(),
         photoData: Data? = nil,
         healthSnapshots: [HealthSnapshot] = [],
         routines: [WorkoutRoutine] = [],
-        workoutLogs: [WorkoutLog] = []
+        workoutLogs: [WorkoutLog] = [],
+        healthWorkouts: [HealthWorkout] = []
     ) {
         self.id = id
         self.name = name
@@ -54,13 +66,18 @@ final class UserProfile {
         self.experienceLevel = experienceLevel
         self.primaryGoal = primaryGoal
         self.workoutDaysPerWeek = workoutDaysPerWeek
+        self.workoutDurationMinutes = workoutDurationMinutes
         self.preferredEquipment = preferredEquipment
+        self.favoriteExerciseIDs = favoriteExerciseIDs
+        self.excludedExerciseIDs = excludedExerciseIDs
+        self.trainingNotes = trainingNotes
         self.biologicalSex = biologicalSex
         self.createdAt = createdAt
         self.photoData = photoData
         self.healthSnapshots = healthSnapshots
         self.routines = routines
         self.workoutLogs = workoutLogs
+        self.healthWorkouts = healthWorkouts
     }
 }
 

@@ -8,6 +8,7 @@ struct ContentView: View {
     private let healthImporter = HealthKitProfileImporter()
 
     @State private var selectedProfile: UserProfile?
+    @State private var isCreatingProfile = false
 
     var body: some View {
         // MainTabView aloja su propio NavigationStack por tab: si se empuja
@@ -15,7 +16,12 @@ struct ContentView: View {
         // quedan anidados y el boton "atras" de cualquier pantalla interna
         // siempre vuelve a esta lista en vez de a la pantalla anterior. Por
         // eso se intercambia la raiz completa en vez de usar NavigationLink.
-        if let selectedProfile, profiles.contains(where: { $0.id == selectedProfile.id }) {
+        if profiles.isEmpty {
+            OnboardingView { profile in
+                selectedProfile = profile
+            }
+            .tint(Color.ironAccent)
+        } else if let selectedProfile, profiles.contains(where: { $0.id == selectedProfile.id }) {
             MainTabView(
                 profile: selectedProfile,
                 healthImporter: healthImporter,
@@ -49,29 +55,22 @@ struct ContentView: View {
                 }
                 .scrollContentBackground(.hidden)
                 .background(Color.ironBackground)
-                .navigationTitle("Watt + Weight")
+                .navigationTitle("Iron Pulse")
                 .toolbar {
                     ToolbarItem(placement: .primaryAction) {
-                        Button(action: addProfile) {
+                        Button { isCreatingProfile = true } label: {
                             Label("Nuevo perfil", systemImage: "plus")
                         }
                     }
                 }
             }
             .tint(Color.ironAccent)
-        }
-    }
-
-    private func addProfile() {
-        withAnimation {
-            let profile = UserProfile(
-                name: "Perfil \(profiles.count + 1)",
-                age: 0,
-                weightKg: 0,
-                heightCm: 0
-            )
-
-            modelContext.insert(profile)
+            .sheet(isPresented: $isCreatingProfile) {
+                OnboardingView { profile in
+                    isCreatingProfile = false
+                    selectedProfile = profile
+                }
+            }
         }
     }
 
@@ -101,6 +100,15 @@ private struct ProfileRow: View {
 }
 
 struct ProfileDetailView: View {
+    private enum ProfileInput: Hashable {
+        case name
+        case heightCentimeters
+        case heightFeet
+        case heightInches
+        case weight
+        case trainingNotes
+    }
+
     @Environment(\.modelContext) private var modelContext
     @Bindable var profile: UserProfile
     let healthImporter: HealthKitProfileImporter
@@ -108,8 +116,17 @@ struct ProfileDetailView: View {
 
     @State private var isImportingHealthData = false
     @State private var healthImportMessage: String?
+    @State private var exportItem: ExportItem?
+    @State private var profileSaveError: String?
+    @State private var heightCmText = ""
+    @State private var heightFeetText = ""
+    @State private var heightInchesText = ""
+    @State private var weightText = ""
+    @FocusState private var focusedInput: ProfileInput?
     @AppStorage("appLanguage") private var appLanguageRaw: String = AppLanguage.current.rawValue
     @AppStorage("unitSystem") private var unitSystemRaw: String = UnitSystem.metric.rawValue
+    @AppStorage("appearancePreference") private var appearanceRaw: String = AppearancePreference.system.rawValue
+    @AppStorage("workoutRemindersEnabled") private var workoutRemindersEnabled = false
 
     private var unitSystem: UnitSystem {
         UnitSystem(rawValue: unitSystemRaw) ?? .metric
@@ -127,6 +144,7 @@ struct ProfileDetailView: View {
 
             Section("Perfil") {
                 TextField("Nombre", text: $profile.name)
+                    .focused($focusedInput, equals: .name)
 
                 Picker("Nivel", selection: $profile.experienceLevel) {
                     ForEach(ExperienceLevel.allCases) { level in
@@ -168,6 +186,23 @@ struct ProfileDetailView: View {
                 weightField
             }
 
+            Section(trainingPreferencesTitle) {
+                Picker(sessionDurationTitle, selection: $profile.workoutDurationMinutes) {
+                    Text("30 min").tag(30)
+                    Text("45 min").tag(45)
+                    Text("60 min").tag(60)
+                    Text("75 min").tag(75)
+                }
+
+                ForEach(EquipmentType.allCases) { equipment in
+                    Toggle(equipment.displayName, isOn: equipmentBinding(for: equipment))
+                }
+
+                TextField(trainingNotesTitle, text: $profile.trainingNotes, axis: .vertical)
+                    .lineLimit(2...4)
+                    .focused($focusedInput, equals: .trainingNotes)
+            }
+
             Section("Salud") {
                 Button {
                     importHealthData()
@@ -199,6 +234,26 @@ struct ProfileDetailView: View {
                         Text(system.displayName).tag(system.rawValue)
                     }
                 }
+
+                Picker(appearanceLabel, selection: $appearanceRaw) {
+                    ForEach(AppearancePreference.allCases) { appearance in
+                        Text(appearance.displayName).tag(appearance.rawValue)
+                    }
+                }
+
+                Toggle(remindersTitle, isOn: $workoutRemindersEnabled)
+                    .onChange(of: workoutRemindersEnabled) { _, enabled in
+                        Task {
+                            await WorkoutReminderScheduler.update(for: profile.activeRoutine, enabled: enabled)
+                        }
+                    }
+            }
+
+            Section(dataTitle) {
+                Button(exportTitle) {
+                    guard let url = try? WorkoutExportService.makeCSV(for: profile) else { return }
+                    exportItem = ExportItem(url: url)
+                }
             }
 
             if let onSwitchProfile {
@@ -207,13 +262,89 @@ struct ProfileDetailView: View {
                 }
             }
         }
+        .scrollDismissesKeyboard(.interactively)
+        .onChange(of: focusedInput) { oldValue, newValue in
+            if oldValue != newValue {
+                commit(input: oldValue)
+            }
+        }
+        .onChange(of: unitSystemRaw) { _, _ in
+            refreshNumericDrafts()
+        }
+        .onAppear { refreshNumericDrafts() }
+        .onDisappear { finishEditingProfile() }
         .navigationTitle(profile.name)
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
 #endif
+        .sheet(item: $exportItem) { item in
+            ShareSheet(items: [item.url])
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if focusedInput != nil {
+                Button(profileKeyboardDoneTitle) {
+                    finishEditingProfile()
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.ironAccent)
+                .padding(.horizontal)
+                .padding(.vertical, Spacing.sm)
+                .frame(maxWidth: .infinity)
+                .background(Color.ironBackground)
+            }
+        }
+        .alert(profileSaveErrorTitle, isPresented: Binding(
+            get: { profileSaveError != nil },
+            set: { if !$0 { profileSaveError = nil } }
+        )) {
+            Button(profileSaveErrorDismissTitle, role: .cancel) {
+                profileSaveError = nil
+            }
+        } message: {
+            Text(profileSaveError ?? "")
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button(profileKeyboardDoneTitle) {
+                    finishEditingProfile()
+                }
+            }
+        }
+    }
+
+    private func finishEditingProfile() {
+        commit(input: focusedInput)
+        focusedInput = nil
+        persistProfile()
+    }
+
+    private func commit(input: ProfileInput?) {
+        switch input {
+        case .heightCentimeters:
+            commitMetricHeight()
+        case .heightFeet, .heightInches:
+            commitImperialHeight()
+        case .weight:
+            commitWeight()
+        default:
+            persistProfile()
+        }
+    }
+
+    private func persistProfile() {
+        guard modelContext.hasChanges else { return }
+        do {
+            try modelContext.save()
+        } catch {
+            profileSaveError = profileSaveErrorMessage
+        }
     }
 
     private func importHealthData() {
+        // Confirma cualquier valor que la persona estaba escribiendo antes de
+        // aplicar los datos solicitados desde Salud.
+        finishEditingProfile()
         isImportingHealthData = true
         healthImportMessage = nil
 
@@ -221,8 +352,14 @@ struct ProfileDetailView: View {
             do {
                 try await healthImporter.requestAuthorization()
                 let snapshot = try await healthImporter.makeSnapshot(for: profile)
+                // Los TextField numericos usan borradores para no modificar el
+                // valor mientras se escribe. Al importar, sincronizamos esos
+                // borradores con el perfil que Salud acaba de actualizar.
+                refreshNumericDrafts()
+                _ = try await healthImporter.syncWorkouts(for: profile, in: modelContext)
                 modelContext.insert(snapshot)
                 try modelContext.save()
+                healthImporter.observeWorkouts(onChange: {})
                 healthImportMessage = String(localized: "health_import.success", defaultValue: "Datos importados desde Salud.", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
             } catch {
                 healthImportMessage = error.localizedDescription
@@ -256,48 +393,125 @@ struct ProfileDetailView: View {
         String(localized: "profile.unit_system_label", defaultValue: "Sistema de unidades", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
     }
 
+    private var appearanceLabel: String {
+        String(localized: "profile.appearance_label", defaultValue: "Apariencia", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var trainingPreferencesTitle: String {
+        String(localized: "profile.training_preferences", defaultValue: "Preferencias de entrenamiento", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var sessionDurationTitle: String {
+        String(localized: "profile.session_duration", defaultValue: "Duración por sesión", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var trainingNotesTitle: String {
+        String(localized: "profile.training_notes", defaultValue: "Notas o restricciones", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var remindersTitle: String {
+        String(localized: "profile.workout_reminders", defaultValue: "Recordatorios de entrenamiento", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var dataTitle: String {
+        String(localized: "profile.data", defaultValue: "Tus datos", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var exportTitle: String {
+        String(localized: "profile.export", defaultValue: "Exportar historial CSV", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private func equipmentBinding(for equipment: EquipmentType) -> Binding<Bool> {
+        Binding(
+            get: { profile.preferredEquipment.contains(equipment) },
+            set: { isSelected in
+                if isSelected {
+                    if !profile.preferredEquipment.contains(equipment) {
+                        profile.preferredEquipment.append(equipment)
+                    }
+                } else if profile.preferredEquipment.count > 1 {
+                    profile.preferredEquipment.removeAll { $0 == equipment }
+                }
+            }
+        )
+    }
+
     private var switchProfileLabel: String {
         String(localized: "profile.switch_profile", defaultValue: "Cambiar de perfil", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var profileKeyboardDoneTitle: String {
+        String(localized: "profile.keyboard_done", defaultValue: "Listo", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var profileSaveErrorTitle: String {
+        String(localized: "profile.save_error.title", defaultValue: "No se pudieron guardar los cambios", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var profileSaveErrorMessage: String {
+        String(localized: "profile.save_error.message", defaultValue: "Inténtalo de nuevo.", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var profileSaveErrorDismissTitle: String {
+        String(localized: "profile.save_error.dismiss", defaultValue: "Entendido", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
     }
 
     private func clampedHeight(_ cm: Double) -> Double { min(max(cm, 100), 250) }
     private func clampedWeight(_ kg: Double) -> Double { min(max(kg, 30), 300) }
 
-    private var heightCmBinding: Binding<Double> {
-        Binding(
-            get: { profile.heightCm },
-            set: { profile.heightCm = clampedHeight($0) }
-        )
+    private func numericValue(from text: String) -> Double? {
+        Double(text.replacingOccurrences(of: ",", with: "."))
     }
 
-    private var heightFeetBinding: Binding<Int> {
-        Binding(
-            get: { UnitSystem.cmToFeetInches(profile.heightCm).feet },
-            set: { newFeet in
-                let inches = UnitSystem.cmToFeetInches(profile.heightCm).inches
-                profile.heightCm = clampedHeight(UnitSystem.feetInchesToCm(feet: newFeet, inches: inches))
-            }
-        )
+    private func displayValue(_ value: Double, maximumFractionDigits: Int = 1) -> String {
+        guard value > 0 else { return "" }
+        return value.formatted(.number.precision(.fractionLength(0...maximumFractionDigits)))
     }
 
-    private var heightInchesBinding: Binding<Int> {
-        Binding(
-            get: { UnitSystem.cmToFeetInches(profile.heightCm).inches },
-            set: { newInches in
-                let feet = UnitSystem.cmToFeetInches(profile.heightCm).feet
-                profile.heightCm = clampedHeight(UnitSystem.feetInchesToCm(feet: feet, inches: newInches))
-            }
-        )
+    private func refreshNumericDrafts() {
+        heightCmText = displayValue(profile.heightCm, maximumFractionDigits: 0)
+        let height = UnitSystem.cmToFeetInches(profile.heightCm)
+        heightFeetText = height.feet > 0 ? String(height.feet) : ""
+        heightInchesText = height.inches > 0 ? String(height.inches) : ""
+        let displayedWeight = unitSystem == .metric ? profile.weightKg : UnitSystem.kgToLbs(profile.weightKg)
+        weightText = displayValue(displayedWeight)
     }
 
-    private var weightBinding: Binding<Double> {
-        Binding(
-            get: { unitSystem == .metric ? profile.weightKg : UnitSystem.kgToLbs(profile.weightKg) },
-            set: { newValue in
-                let kg = unitSystem == .metric ? newValue : UnitSystem.lbsToKg(newValue)
-                profile.weightKg = clampedWeight(kg)
-            }
-        )
+    private func commitMetricHeight() {
+        guard let height = numericValue(from: heightCmText) else {
+            refreshNumericDrafts()
+            return
+        }
+        profile.heightCm = clampedHeight(height)
+        heightCmText = displayValue(profile.heightCm, maximumFractionDigits: 0)
+        persistProfile()
+    }
+
+    private func commitImperialHeight() {
+        let current = UnitSystem.cmToFeetInches(profile.heightCm)
+        let feet = Int(heightFeetText) ?? current.feet
+        let inches = Int(heightInchesText) ?? current.inches
+        guard feet > 0 || inches > 0 else {
+            refreshNumericDrafts()
+            return
+        }
+        profile.heightCm = clampedHeight(UnitSystem.feetInchesToCm(feet: feet, inches: inches))
+        let normalized = UnitSystem.cmToFeetInches(profile.heightCm)
+        heightFeetText = String(normalized.feet)
+        heightInchesText = String(normalized.inches)
+        persistProfile()
+    }
+
+    private func commitWeight() {
+        guard let weight = numericValue(from: weightText) else {
+            refreshNumericDrafts()
+            return
+        }
+        let kilograms = unitSystem == .metric ? weight : UnitSystem.lbsToKg(weight)
+        profile.weightKg = clampedWeight(kilograms)
+        let displayedWeight = unitSystem == .metric ? profile.weightKg : UnitSystem.kgToLbs(profile.weightKg)
+        weightText = displayValue(displayedWeight)
+        persistProfile()
     }
 
     @ViewBuilder
@@ -307,8 +521,9 @@ struct ProfileDetailView: View {
             HStack {
                 Text(heightLabel)
                 Spacer()
-                TextField(heightLabel, value: heightCmBinding, format: .number)
+                TextField(heightLabel, text: $heightCmText)
                     .keyboardType(.decimalPad)
+                    .focused($focusedInput, equals: .heightCentimeters)
                     .multilineTextAlignment(.trailing)
                     .frame(width: 80)
                 Text("cm").foregroundStyle(Color.ironTextSecondary)
@@ -317,13 +532,15 @@ struct ProfileDetailView: View {
             HStack {
                 Text(heightLabel)
                 Spacer()
-                TextField("ft", value: heightFeetBinding, format: .number)
+                TextField("ft", text: $heightFeetText)
                     .keyboardType(.numberPad)
+                    .focused($focusedInput, equals: .heightFeet)
                     .multilineTextAlignment(.trailing)
                     .frame(width: 40)
                 Text("'").foregroundStyle(Color.ironTextSecondary)
-                TextField("in", value: heightInchesBinding, format: .number)
+                TextField("in", text: $heightInchesText)
                     .keyboardType(.numberPad)
+                    .focused($focusedInput, equals: .heightInches)
                     .multilineTextAlignment(.trailing)
                     .frame(width: 40)
                 Text("\"").foregroundStyle(Color.ironTextSecondary)
@@ -335,8 +552,9 @@ struct ProfileDetailView: View {
         HStack {
             Text(weightLabel)
             Spacer()
-            TextField(weightLabel, value: weightBinding, format: .number.precision(.fractionLength(1)))
+            TextField(weightLabel, text: $weightText)
                 .keyboardType(.decimalPad)
+                .focused($focusedInput, equals: .weight)
                 .multilineTextAlignment(.trailing)
                 .frame(width: 80)
             Text(unitSystem == .metric ? "kg" : "lbs").foregroundStyle(Color.ironTextSecondary)
@@ -344,11 +562,17 @@ struct ProfileDetailView: View {
     }
 }
 
+private struct ExportItem: Identifiable {
+    let url: URL
+    var id: URL { url }
+}
+
 #Preview {
     ContentView()
         .modelContainer(for: [
             UserProfile.self,
             HealthSnapshot.self,
+            HealthWorkout.self,
             Exercise.self,
             WorkoutRoutine.self,
             RoutineDay.self,

@@ -22,6 +22,7 @@ struct GuidedWorkoutView: View {
     @State private var timerTask: Task<(), Never>? = nil
     @State private var isShowingExerciseInfo = false
     @State private var isShowingSmartAssistant = false
+    @State private var isShowingSummary = false
     @FocusState private var focusedWeightSetID: SetLog.ID?
     @State private var weightBeforeEdit: Double?
 
@@ -145,11 +146,21 @@ struct GuidedWorkoutView: View {
                 )
             }
         }
+        .sheet(isPresented: $isShowingSummary) {
+            WorkoutSummaryView(
+                log: log,
+                catalog: catalog,
+                previousLogs: log.profile?.workoutLogs ?? [],
+                onDone: { dismiss() }
+            )
+        }
         .task {
             await RestNotificationScheduler.requestAuthorizationIfNeeded()
         }
         .onAppear {
             selectFirstIncompleteSet()
+            syncLiveActivity()
+            syncWatch()
         }
         .onDisappear {
             stopTimers()
@@ -165,6 +176,18 @@ struct GuidedWorkoutView: View {
                 )
             }
             weightBeforeEdit = new.flatMap { id in log.completedSets.first { $0.id == id }?.weightKg }
+        }
+        .onChange(of: currentExerciseIndex) { _, _ in
+            syncLiveActivity()
+            syncWatch()
+        }
+        .onChange(of: setPhase) { _, _ in
+            syncLiveActivity()
+            syncWatch()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: WatchLanguageSync.didReceiveRoutineCommand)) { notification in
+            guard let command = notification.object as? String else { return }
+            handleWatchCommand(command)
         }
     }
 
@@ -201,6 +224,24 @@ struct GuidedWorkoutView: View {
                 Stepper(value: bindingForReps(set), in: 0...50) {
                     Text("\(set.repsCompleted) reps")
                         .foregroundStyle(repsMissing ? Color.red : Color.ironTextPrimary)
+                }
+            }
+
+            HStack {
+                Picker(rirTitle, selection: rirBinding(for: set)) {
+                    Text(rirNotSetTitle).tag(-1)
+                    ForEach(0...5, id: \.self) { value in
+                        Text("RIR \(value)").tag(value)
+                    }
+                }
+                .pickerStyle(.menu)
+
+                Spacer()
+
+                if let suggestedWeight = set.suggestedWeightKg, suggestedWeight > 0 {
+                    Text(suggestedWeightTitle(suggestedWeight))
+                        .font(.wwCaption)
+                        .foregroundStyle(Color.ironAccent)
                 }
             }
         }
@@ -312,10 +353,21 @@ struct GuidedWorkoutView: View {
         Binding(get: { set.repsCompleted }, set: { set.repsCompleted = $0 })
     }
 
+    private func rirBinding(for set: SetLog) -> Binding<Int> {
+        Binding(
+            get: { set.repsInReserve ?? -1 },
+            set: { set.repsInReserve = $0 < 0 ? nil : $0 }
+        )
+    }
+
     private func startSet() {
+        // Starting a set from the phone must also wake the companion workout
+        // if the user began navigating the routine before starting Health.
+        WatchWorkoutLauncher.startStrengthWorkout()
         timerTask?.cancel()
         setPhase = .runningSet
         setStartedAt = Date()
+        syncWatch()
     }
 
     private func finishSet(_ set: SetLog) {
@@ -328,6 +380,7 @@ struct GuidedWorkoutView: View {
         let seconds = GuidedSessionFlow.restSeconds(isCompound: isCompound)
         RestNotificationScheduler.scheduleRestFinished(in: seconds)
         startRest(seconds: seconds)
+        syncWatch()
     }
 
     private func startRest(seconds: Int) {
@@ -335,6 +388,7 @@ struct GuidedWorkoutView: View {
         setPhase = .resting
         let endsAt = Date().addingTimeInterval(TimeInterval(seconds))
         restEndsAt = endsAt
+        syncWatch()
 
         timerTask = Task { @MainActor in
             while !Task.isCancelled {
@@ -361,6 +415,7 @@ struct GuidedWorkoutView: View {
         } else {
             advanceToNextExercise()
         }
+        syncWatch()
     }
 
     private func advanceToNextExercise() {
@@ -370,6 +425,7 @@ struct GuidedWorkoutView: View {
         }
         currentExerciseIndex += 1
         selectFirstIncompleteSet()
+        syncWatch()
     }
 
     private func goToPreviousExercise() {
@@ -388,7 +444,17 @@ struct GuidedWorkoutView: View {
         stopTimers()
         log.endDate = Date()
         try? modelContext.save()
-        dismiss()
+        WorkoutLiveActivityManager.shared.end(for: log.id)
+        WatchLanguageSync.shared.sendRoutineSnapshot(["routineActive": false])
+        isShowingSummary = true
+    }
+
+    private func syncLiveActivity() {
+        WorkoutLiveActivityManager.shared.startOrUpdate(
+            for: log,
+            exerciseName: currentExercise?.name,
+            isResting: setPhase == .resting
+        )
     }
 
     private func addSet(to exerciseId: String) {
@@ -445,6 +511,40 @@ struct GuidedWorkoutView: View {
         restEndsAt = nil
         guard let currentGroup else { return }
         activeSetID = currentGroup.sets.first { !$0.isCompleted }?.id ?? currentGroup.sets.last?.id
+        syncWatch()
+    }
+
+    private func syncWatch() {
+        guard let group = currentGroup, let exercise = currentExercise, let set = activeSet else { return }
+        let phase: String = switch setPhase {
+        case .idle: "ready"
+        case .runningSet: "set"
+        case .resting: "rest"
+        }
+        WatchLanguageSync.shared.sendRoutineSnapshot([
+            "routineActive": true,
+            "routineExerciseName": exercise.name,
+            "routineSetNumber": (group.sets.firstIndex(where: { $0.id == set.id }) ?? 0) + 1,
+            "routineSetTotal": group.sets.count,
+            "routineTarget": "\(set.targetRepsMin)–\(set.targetRepsMax) reps",
+            "routinePhase": phase,
+            "routineRestEndsAt": restEndsAt?.timeIntervalSince1970 ?? 0,
+            "routineStartedAt": log.startDate.timeIntervalSince1970
+        ])
+    }
+
+    private func handleWatchCommand(_ command: String) {
+        guard let set = activeSet else { return }
+        switch command {
+        case "startSet" where setPhase == .idle:
+            startSet()
+        case "finishSet" where setPhase == .runningSet:
+            finishSet(set)
+        case "skipRest" where setPhase == .resting:
+            startNextSet()
+        default:
+            break
+        }
     }
 
     private var startSetLabel: String {
@@ -493,6 +593,27 @@ struct GuidedWorkoutView: View {
 
     private var smartAssistantLabel: String {
         String(localized: "guided_session.smart_assistant", defaultValue: "Asistente inteligente", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var rirTitle: String {
+        String(localized: "guided_session.rir", defaultValue: "Esfuerzo", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var rirNotSetTitle: String {
+        String(localized: "guided_session.rir_not_set", defaultValue: "Esfuerzo no indicado", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private func suggestedWeightTitle(_ weightKg: Double) -> String {
+        String(
+            format: String(
+                localized: "guided_session.suggested_weight",
+                defaultValue: "Sugerido: %@",
+                bundle: AppLanguage.current.bundle,
+                locale: AppLanguage.current.locale
+            ),
+            locale: AppLanguage.current.locale,
+            UnitSystem.formattedWeight(weightKg, system: UnitSystem.current)
+        )
     }
 }
 

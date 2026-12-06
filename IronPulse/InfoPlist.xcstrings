@@ -1,0 +1,27 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse uses the camera to take your profile photo and, when enabled, for the Smart Assistant to detect your posture during a set. Video is never recorded or sent anywhere." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse usa la cámara para tomar tu foto de perfil y, si lo activas, para que el Asistente Inteligente detecte tu postura durante una serie. El video nunca se graba ni se envía a ningún lugar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse utilise la caméra pour prendre votre photo de profil et, si vous l’activez, pour permettre à l’Assistant intelligent de détecter votre posture pendant une série. La vidéo n’est jamais enregistrée ni envoyée." } }
+      }
+    },
+    "NSHealthShareUsageDescription" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse reads Health data such as workout calories, duration, distance, heart rate, weight, height, and date of birth to show your fitness statistics and complete your profile." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse lee datos de Salud como las calorías, duración, distancia y frecuencia cardiaca de tus entrenamientos, además de peso, altura y fecha de nacimiento, para mostrar estadísticas y completar tu perfil." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse lit les données Santé comme les calories, la durée, la distance et la fréquence cardiaque de vos entraînements, ainsi que le poids, la taille et la date de naissance, afin d’afficher vos statistiques et compléter votre profil." } }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse only reads Health data and never writes to Health." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse solo lee tus datos de Salud y nunca escribe información en Salud." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Iron Pulse lit uniquement vos données Santé et n’écrit jamais dans Santé." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

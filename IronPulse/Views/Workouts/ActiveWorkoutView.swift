@@ -27,6 +27,11 @@ struct ActiveWorkoutView: View {
                 readOnlyBody
             } else {
                 GuidedWorkoutView(log: log, catalog: catalog)
+                    .safeAreaInset(edge: .top, spacing: 0) {
+                        WorkoutTimerBanner(startedAt: log.startDate)
+                            .padding(.horizontal)
+                            .padding(.top, 8)
+                    }
             }
         }
     }
@@ -44,7 +49,12 @@ struct ActiveWorkoutView: View {
             .padding()
 
             LabeledProgressBar(
-                label: "Session Volume",
+                label: String(
+                    localized: "workout.session_volume",
+                    defaultValue: "Volumen de la sesión",
+                    bundle: AppLanguage.current.bundle,
+                    locale: AppLanguage.current.locale
+                ),
                 valueText: UnitSystem.formattedWeight(sessionVolumeKg, system: UnitSystem.current),
                 progress: 1.0
             )

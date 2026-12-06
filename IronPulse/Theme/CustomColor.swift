@@ -52,17 +52,37 @@ extension Color {
         )
     }
 
-    static let ironAccent = Color(hex: "CAF300")
+    private static func adaptive(dark: String, light: String) -> Color {
+        Color(uiColor: UIColor { traits in
+            UIColor(hex: traits.userInterfaceStyle == .dark ? dark : light)
+        })
+    }
+
+    static let ironAccent = adaptive(dark: "CAF300", light: "4D7C0F")
     static let ironDanger = Color(hex: "FF3300")
     static let neonGreen = ironAccent
     static let neonOrange = ironDanger
 
-    static let ironBackground = Color(hex: "121317")
-    static let ironCard = Color(hex: "1E1F23")
-    static let ironCardElevated = Color(hex: "292A2E")
-    static let ironBorder = Color(hex: "343539")
-    static let ironTextPrimary = Color(hex: "E3E2E7")
-    static let ironTextSecondary = Color(hex: "9A9E86")
+    static let ironBackground = adaptive(dark: "121317", light: "F5F5F7")
+    static let ironCard = adaptive(dark: "1E1F23", light: "FFFFFF")
+    static let ironCardElevated = adaptive(dark: "292A2E", light: "E9E9ED")
+    static let ironBorder = adaptive(dark: "343539", light: "D1D1D6")
+    static let ironTextPrimary = adaptive(dark: "E3E2E7", light: "1D1D1F")
+    static let ironTextSecondary = adaptive(dark: "9A9E86", light: "5F6368")
+}
+
+private extension UIColor {
+    convenience init(hex: String) {
+        let sanitized = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        var value: UInt64 = 0
+        Scanner(string: sanitized).scanHexInt64(&value)
+        self.init(
+            red: CGFloat((value >> 16) & 0xFF) / 255,
+            green: CGFloat((value >> 8) & 0xFF) / 255,
+            blue: CGFloat(value & 0xFF) / 255,
+            alpha: 1
+        )
+    }
 }
 
 enum CornerRadius {
@@ -112,15 +132,15 @@ struct PrimarySportButtonStyle: ButtonStyle {
 }
 
 extension Font {
-    static var wwDisplay: Font { .custom("Inter-ExtraBold", size: 32) }
-    static var wwHeadline: Font { .custom("Inter-Bold", size: 24) }
-    static var wwTitle3: Font { .custom("Inter-Bold", size: 18) }
-    static var wwBody: Font { .custom("Inter-Regular", size: 16) }
-    static var wwCaption: Font { .custom("Inter-Regular", size: 13) }
-    static var wwLabelCaps: Font { .custom("Inter-Bold", size: 12) }
+    static var wwDisplay: Font { .custom("Inter-ExtraBold", size: 32, relativeTo: .largeTitle) }
+    static var wwHeadline: Font { .custom("Inter-Bold", size: 24, relativeTo: .title2) }
+    static var wwTitle3: Font { .custom("Inter-Bold", size: 18, relativeTo: .title3) }
+    static var wwBody: Font { .custom("Inter-Regular", size: 16, relativeTo: .body) }
+    static var wwCaption: Font { .custom("Inter-Regular", size: 13, relativeTo: .caption) }
+    static var wwLabelCaps: Font { .custom("Inter-Bold", size: 12, relativeTo: .caption2) }
 
     static func wwDataMono(_ size: CGFloat = 20) -> Font {
-        .custom("JetBrainsMono-Medium", size: size)
+        .custom("JetBrainsMono-Medium", size: size, relativeTo: .body)
     }
 }
 

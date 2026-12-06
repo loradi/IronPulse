@@ -6,7 +6,21 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		B20000000000000000000001 /* IronPulseLiveActivity.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B20000000000000000000011 /* IronPulseLiveActivity.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B20000000000000000000002 /* IronPulseLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000012 /* IronPulseLiveActivity.swift */; };
+		B20000000000000000000003 /* WorkoutLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000013 /* WorkoutLiveActivityAttributes.swift */; };
+		F1AA279A30693A7D00DC87E4 /* IronPulse Watch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F1AA279030693A7B00DC87E4 /* IronPulse Watch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
+		B20000000000000000000004 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F10F515130105658005C2775 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B20000000000000000000010;
+			remoteInfo = IronPulseLiveActivity;
+		};
 		F10F51693010565A005C2775 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = F10F515130105658005C2775 /* Project object */;
@@ -21,9 +35,27 @@
 			remoteGlobalIDString = F10F515830105658005C2775;
 			remoteInfo = IronPulse;
 		};
+		F1AA279830693A7D00DC87E4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F10F515130105658005C2775 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1AA278F30693A7B00DC87E4;
+			remoteInfo = "IronPulse Watch Watch App";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		B20000000000000000000005 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B20000000000000000000001 /* IronPulseLiveActivity.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F10F519E30105ADD005C2775 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -34,12 +66,28 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1AA279B30693A7D00DC87E4 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				F1AA279A30693A7D00DC87E4 /* IronPulse Watch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B20000000000000000000011 /* IronPulseLiveActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = IronPulseLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000012 /* IronPulseLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IronPulseLiveActivity.swift; sourceTree = "<group>"; };
+		B20000000000000000000013 /* WorkoutLiveActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WorkoutLiveActivityAttributes.swift; path = IronPulse/Shared/WorkoutLiveActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F10F515930105658005C2775 /* IronPulse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IronPulse.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F10F51683010565A005C2775 /* IronPulseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IronPulseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F10F51723010565A005C2775 /* IronPulseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IronPulseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1AA279030693A7B00DC87E4 /* IronPulse Watch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "IronPulse Watch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -71,9 +119,21 @@
 			path = IronPulseUITests;
 			sourceTree = "<group>";
 		};
+		F1AA279130693A7B00DC87E4 /* IronPulse Watch Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "IronPulse Watch Watch App";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		B20000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F10F515630105658005C2775 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -95,15 +155,34 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1AA278D30693A7B00DC87E4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		B20000000000000000000015 /* IronPulseLiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000012 /* IronPulseLiveActivity.swift */,
+				B20000000000000000000013 /* WorkoutLiveActivityAttributes.swift */,
+				B20000000000000000000014 /* Info.plist */,
+			);
+			path = IronPulseLiveActivity;
+			sourceTree = "<group>";
+		};
 		F10F515030105658005C2775 = {
 			isa = PBXGroup;
 			children = (
 				F10F515B30105658005C2775 /* IronPulse */,
 				F10F516B3010565A005C2775 /* IronPulseTests */,
 				F10F51753010565A005C2775 /* IronPulseUITests */,
+				B20000000000000000000015 /* IronPulseLiveActivity */,
+				F1AA279130693A7B00DC87E4 /* IronPulse Watch Watch App */,
 				F10F515A30105658005C2775 /* Products */,
 				F10F518530105814005C2775 /* Models */,
 				F10F518630105817005C2775 /* Services */,
@@ -117,6 +196,8 @@
 				F10F515930105658005C2775 /* IronPulse.app */,
 				F10F51683010565A005C2775 /* IronPulseTests.xctest */,
 				F10F51723010565A005C2775 /* IronPulseUITests.xctest */,
+				B20000000000000000000011 /* IronPulseLiveActivity.appex */,
+				F1AA279030693A7B00DC87E4 /* IronPulse Watch Watch App.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -145,6 +226,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		B20000000000000000000010 /* IronPulseLiveActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B20000000000000000000018 /* Build configuration list for PBXNativeTarget "IronPulseLiveActivity" */;
+			buildPhases = (
+				B20000000000000000000008 /* Sources */,
+				B20000000000000000000006 /* Frameworks */,
+				B20000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = IronPulseLiveActivity;
+			packageProductDependencies = (
+			);
+			productName = IronPulseLiveActivity;
+			productReference = B20000000000000000000011 /* IronPulseLiveActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		F10F515830105658005C2775 /* IronPulse */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F10F517C3010565A005C2775 /* Build configuration list for PBXNativeTarget "IronPulse" */;
@@ -153,10 +253,14 @@
 				F10F515630105658005C2775 /* Frameworks */,
 				F10F515730105658005C2775 /* Resources */,
 				F10F519E30105ADD005C2775 /* Embed Frameworks */,
+				B20000000000000000000005 /* Embed App Extensions */,
+				F1AA279B30693A7D00DC87E4 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B20000000000000000000007 /* PBXTargetDependency */,
+				F1AA279930693A7D00DC87E4 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				F10F515B30105658005C2775 /* IronPulse */,
@@ -214,6 +318,28 @@
 			productReference = F10F51723010565A005C2775 /* IronPulseUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		F1AA278F30693A7B00DC87E4 /* IronPulse Watch Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1AA279E30693A7D00DC87E4 /* Build configuration list for PBXNativeTarget "IronPulse Watch Watch App" */;
+			buildPhases = (
+				F1AA278C30693A7B00DC87E4 /* Sources */,
+				F1AA278D30693A7B00DC87E4 /* Frameworks */,
+				F1AA278E30693A7B00DC87E4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F1AA279130693A7B00DC87E4 /* IronPulse Watch Watch App */,
+			);
+			name = "IronPulse Watch Watch App";
+			packageProductDependencies = (
+			);
+			productName = "IronPulse Watch Watch App";
+			productReference = F1AA279030693A7B00DC87E4 /* IronPulse Watch Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -221,9 +347,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2660;
+				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
+					B20000000000000000000010 = {
+						CreatedOnToolsVersion = 26.6;
+					};
 					F10F515830105658005C2775 = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -234,6 +363,9 @@
 					F10F51713010565A005C2775 = {
 						CreatedOnToolsVersion = 26.6;
 						TestTargetID = F10F515830105658005C2775;
+					};
+					F1AA278F30693A7B00DC87E4 = {
+						CreatedOnToolsVersion = 27.0;
 					};
 				};
 			};
@@ -248,6 +380,8 @@
 			);
 			mainGroup = F10F515030105658005C2775;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F10F515A30105658005C2775 /* Products */;
 			projectDirPath = "";
@@ -256,11 +390,20 @@
 				F10F515830105658005C2775 /* IronPulse */,
 				F10F51673010565A005C2775 /* IronPulseTests */,
 				F10F51713010565A005C2775 /* IronPulseUITests */,
+				B20000000000000000000010 /* IronPulseLiveActivity */,
+				F1AA278F30693A7B00DC87E4 /* IronPulse Watch Watch App */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		B20000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F10F515730105658005C2775 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -282,9 +425,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1AA278E30693A7B00DC87E4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		B20000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B20000000000000000000002 /* IronPulseLiveActivity.swift in Sources */,
+				B20000000000000000000003 /* WorkoutLiveActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F10F515530105658005C2775 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -306,9 +465,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1AA278C30693A7B00DC87E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		B20000000000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B20000000000000000000010 /* IronPulseLiveActivity */;
+			targetProxy = B20000000000000000000004 /* PBXContainerItemProxy */;
+		};
 		F10F516A3010565A005C2775 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = F10F515830105658005C2775 /* IronPulse */;
@@ -319,9 +490,58 @@
 			target = F10F515830105658005C2775 /* IronPulse */;
 			targetProxy = F10F51733010565A005C2775 /* PBXContainerItemProxy */;
 		};
+		F1AA279930693A7D00DC87E4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1AA278F30693A7B00DC87E4 /* IronPulse Watch Watch App */;
+			targetProxy = F1AA279830693A7D00DC87E4 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		B20000000000000000000016 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 43;
+				DEVELOPMENT_TEAM = 79FR46R3Y5;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = IronPulseLiveActivity/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.3.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.BERNU.WattWeight.LiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B20000000000000000000017 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 43;
+				DEVELOPMENT_TEAM = 79FR46R3Y5;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = IronPulseLiveActivity/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.3.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.BERNU.WattWeight.LiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		F10F517A3010565A005C2775 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -445,7 +665,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = IronPulse/IronPulse.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 43;
 				DEVELOPMENT_TEAM = 79FR46R3Y5;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -453,10 +673,10 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = IronPulse/Resources/Fonts/UIAppFonts.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Watt + Weight";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Watt + Weight usa la camara para tomar tu foto de perfil y, si lo activas, para el Asistente Inteligente que detecta tu postura durante un set. El video nunca se graba ni se envia a ningun lado.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Watt + Weight usa tus datos de Salud (peso, altura, fecha de nacimiento) para completar tu perfil.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Watt + Weight no escribe datos en Salud, solo los lee.";
+				INFOPLIST_KEY_CFBundleDisplayName = "Iron Pulse";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Iron Pulse usa la camara para tomar tu foto de perfil y, si lo activas, para el Asistente Inteligente que detecta tu postura durante un set. El video nunca se graba ni se envia a ningun lado.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Iron Pulse usa tus datos de Salud, incluidos entrenamientos, para mostrar estadísticas y completar tu perfil.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Iron Pulse no escribe datos en Salud, solo los lee.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -471,7 +691,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.BERNU.WattWeight;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -495,7 +715,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = IronPulse/IronPulse.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 43;
 				DEVELOPMENT_TEAM = 79FR46R3Y5;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -503,10 +723,10 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = IronPulse/Resources/Fonts/UIAppFonts.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Watt + Weight";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Watt + Weight usa la camara para tomar tu foto de perfil y, si lo activas, para el Asistente Inteligente que detecta tu postura durante un set. El video nunca se graba ni se envia a ningun lado.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Watt + Weight usa tus datos de Salud (peso, altura, fecha de nacimiento) para completar tu perfil.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Watt + Weight no escribe datos en Salud, solo los lee.";
+				INFOPLIST_KEY_CFBundleDisplayName = "Iron Pulse";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Iron Pulse usa la camara para tomar tu foto de perfil y, si lo activas, para el Asistente Inteligente que detecta tu postura durante un set. El video nunca se graba ni se envia a ningun lado.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Iron Pulse usa tus datos de Salud, incluidos entrenamientos, para mostrar estadísticas y completar tu perfil.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Iron Pulse no escribe datos en Salud, solo los lee.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -521,7 +741,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.BERNU.WattWeight;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -640,9 +860,91 @@
 			};
 			name = Release;
 		};
+		F1AA279C30693A7D00DC87E4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "IronPulse Watch Watch App/IronPulse Watch Watch AppRelease.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 43;
+				DEVELOPMENT_TEAM = 79FR46R3Y5;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "IronPulse Watch";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Iron Pulse uses heart rate and active energy to show your live workout metrics on Apple Watch.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Iron Pulse saves your strength workouts to Apple Health so they appear in your activity history.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.BERNU.WattWeight;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.BERNU.WattWeight.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		F1AA279D30693A7D00DC87E4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "IronPulse Watch Watch App/IronPulse Watch Watch AppRelease.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 43;
+				DEVELOPMENT_TEAM = 79FR46R3Y5;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "IronPulse Watch";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Iron Pulse uses heart rate and active energy to show your live workout metrics on Apple Watch.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Iron Pulse saves your strength workouts to Apple Health so they appear in your activity history.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.BERNU.WattWeight;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.BERNU.WattWeight.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		B20000000000000000000018 /* Build configuration list for PBXNativeTarget "IronPulseLiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B20000000000000000000016 /* Debug */,
+				B20000000000000000000017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		F10F515430105658005C2775 /* Build configuration list for PBXProject "IronPulse" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -675,6 +977,15 @@
 			buildConfigurations = (
 				F10F51833010565A005C2775 /* Debug */,
 				F10F51843010565A005C2775 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1AA279E30693A7D00DC87E4 /* Build configuration list for PBXNativeTarget "IronPulse Watch Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1AA279C30693A7D00DC87E4 /* Debug */,
+				F1AA279D30693A7D00DC87E4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

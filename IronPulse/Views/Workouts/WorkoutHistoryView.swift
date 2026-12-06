@@ -57,7 +57,12 @@ struct WorkoutHistoryView: View {
     private func duration(_ log: WorkoutLog) -> String {
         guard let endDate = log.endDate else { return "" }
         let minutes = Int(endDate.timeIntervalSince(log.startDate) / 60)
-        return "\(minutes) min"
+        return String(
+            localized: "workout.duration_minutes",
+            defaultValue: "\(minutes) min",
+            bundle: AppLanguage.current.bundle,
+            locale: AppLanguage.current.locale
+        )
     }
 }
 

@@ -1,0 +1,162 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-primary": "#536600", "secondary": "#c8c6c5", "outline": "#8f9378", "secondary-fixed": "#e5e2e1", "on-secondary": "#313030", "error": "#ffb4ab", "surface-container-lowest": "#0d0e12", "on-tertiary-fixed": "#1b1c1c", "tertiary": "#ffffff", "on-error": "#690005", "inverse-surface": "#e3e2e7", "on-primary": "#2a3400", "primary-fixed": "#caf300", "primary-fixed-dim": "#b0d500", "surface-tint": "#b0d500", "on-tertiary-fixed-variant": "#474746", "inverse-on-surface": "#2f3034", "surface": "#121317", "secondary-container": "#474746", "on-tertiary": "#303030", "secondary-fixed-dim": "#c8c6c5", "tertiary-fixed-dim": "#c8c6c5", "on-secondary-fixed": "#1c1b1b", "on-error-container": "#ffdad6", "on-background": "#e3e2e7", "on-tertiary-container": "#656464", "surface-container-low": "#1a1b1f", "surface-container-high": "#292a2e", "error-container": "#93000a", "primary-container": "#caf300", "surface-container": "#1e1f23", "on-surface-variant": "#c5c9ac", "surface-dim": "#121317", "background": "#121317", "tertiary-container": "#e5e2e1", "on-secondary-fixed-variant": "#474746", "outline-variant": "#444932", "tertiary-fixed": "#e5e2e1", "on-primary-fixed-variant": "#3e4c00", "surface-container-highest": "#343539", "surface-bright": "#38393d", "on-primary-fixed": "#171e00", "on-surface": "#e3e2e7", "on-secondary-container": "#b7b5b4", "primary": "#ffffff", "surface-variant": "#343539", "on-primary-container": "#596c00" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "sm": "8px", "xl": "32px", "lg": "24px", "margin-desktop": "32px", "xs": "4px", "base": "4px", "md": "16px", "gutter": "16px", "margin-mobile": "16px" }, "fontFamily": { "headline-md": ["Inter"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "label-caps": ["Inter"], "data-mono": ["JetBrains Mono"], "body-lg": ["Inter"], "body-md": ["Inter"] }, "fontSize": { "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }], "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }], "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "700" }], "data-mono": ["14px", { "lineHeight": "1.0", "fontWeight": "500" }], "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }], "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }] } } } };</script><style>@layer base { body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom); } .pt-safe { padding-top: env(safe-area-inset-top); } } .no-scrollbar::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe"><div class="h-16 flex items-center justify-between px-margin-mobile"><div class="flex items-center gap-sm"><img alt="Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhBqvAnVkj5zoI-xBLRg54ZeG907RRJM0nxBx4OI1-zPA-jXIUw4lmbozWdIsTJi999Smbku17a3WYPI-cpZf2hC0nRTjujECqsPXq0OQjszPjOKBCUnz5dVoZG32N32ipWPaj4yOqQ1Mca5uwn_A2Rkc5Jtwb-Nx26z6UB4xRxG51jCa4ehVbEfXaDrOpzlBg-PcUzFcQW1SEnUWojGGkhzRixc33HeIscj27cSk30C9OM33hlJ2g26_fHYtvfo2dwHjVIAI-Qtkv"/><span class="font-headline-md text-headline-md">Watt + Weight</span></div><div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-fixed text-[18px]">person</span></div></div><div class="px-margin-mobile pb-xs"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Dashboard</span></div></header><main class="pt-24 pb-24 min-h-screen bg-background"><div class="flex flex-col w-full px-margin-mobile gap-lg">
+<!-- Weekly Progress Section -->
+<section class="flex flex-col gap-md">
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Training Phase</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Hypertrophy Block</h2>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-data-mono text-data-mono text-primary-fixed">75% Weekly Goal</span>
+</div>
+</div>
+<!-- Week View -->
+<div class="grid grid-cols-7 gap-xs">
+<div class="flex flex-col items-center gap-xs">
+<span class="font-label-caps text-[10px] text-on-surface-variant">MON</span>
+<div class="w-full aspect-square rounded-sm bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-md">check</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="font-label-caps text-[10px] text-on-surface-variant">TUE</span>
+<div class="w-full aspect-square rounded-sm bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-md">check</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="font-label-caps text-[10px] text-on-surface-variant">WED</span>
+<div class="w-full aspect-square rounded-sm bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant/20 text-md">pause</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="font-label-caps text-[10px] text-primary-fixed">THU</span>
+<div class="w-full aspect-square rounded-sm bg-surface-container-high ring-2 ring-primary-fixed flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></div>
+</div>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="font-label-caps text-[10px] text-on-surface-variant">FRI</span>
+<div class="w-full aspect-square rounded-sm bg-surface-container-high"></div>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="font-label-caps text-[10px] text-on-surface-variant">SAT</span>
+<div class="w-full aspect-square rounded-sm bg-surface-container-high"></div>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="font-label-caps text-[10px] text-on-surface-variant">SUN</span>
+<div class="w-full aspect-square rounded-sm bg-surface-container-high"></div>
+</div>
+</div>
+</section>
+<!-- Active Session Hero -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-high">
+<div class="absolute inset-0 opacity-40">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high via-transparent to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="Close up of a high-performance gym athlete's hands gripping a heavy barbell with chalk dust in the air. Deep shadows, high contrast, moody cinematic lighting with yellow-green accent highlights consistent with the primary color #caf300." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW4v656YOG9skwWp9G-B4P0ckOSy5S48ustqUnZ4aU3bHkl3tPkRbbwL0ukEwk81XaBI0rcG3xS9fVraYy9w_KGyrIHTKvQOOwR4HVy4fe0_dps4vf_zMxhWpTTeMOxylH8LvXbw_KgzeDK_TZzFqWZzGESoVNw2Tv3IFt9bKcq4hLD5QDfQg1Kan5s9FjN8SrbkRwCjVgYpfTtD5IEP7D0fotc1csKBSvGKg_AvjzthWElrCWOjFWHsD3qFLCmkyybv67tl8vGLAY"/>
+</div>
+<div class="relative z-20 p-md flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="bg-primary-fixed text-on-primary-fixed px-sm py-xs rounded-full">
+<span class="font-label-caps text-[10px] font-bold">TODAY'S SESSION</span>
+</div>
+<span class="font-data-mono text-data-mono text-on-surface-variant">PPL Split: Vol. 1</span>
+</div>
+<div class="mt-xl">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-white">Sesión A: Empuje</h3>
+<p class="font-body-md text-on-surface-variant">Chest, Shoulders & Triceps</p>
+</div>
+<div class="flex gap-md items-center mt-sm">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-fixed text-md">exercise</span>
+<span class="font-data-mono text-data-mono text-on-surface">6 Exercises</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary-fixed text-md">timer</span>
+<span class="font-data-mono text-data-mono text-on-surface">75 Min</span>
+</div>
+</div>
+<button class="w-full bg-primary-fixed text-on-primary-fixed font-headline-md py-md rounded-lg flex items-center justify-center gap-sm active:scale-[0.98] transition-transform" id="startWorkout">
+<span class="material-symbols-outlined">play_arrow</span>
+        START WORKOUT
+      </button>
+</div>
+</section>
+<!-- Routine List -->
+<section class="flex flex-col gap-md mb-xl">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Your Routine</h3>
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Session B -->
+<div class="group flex items-center gap-md p-md bg-surface-container rounded-xl hover:bg-surface-container-high transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant group-hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-lg font-bold text-on-surface">Sesión B: Tracción</h4>
+<p class="font-body-md text-on-surface-variant truncate">Back & Biceps Focus</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-data-mono text-data-mono text-on-surface">8 Ex.</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">FRI</span>
+</div>
+</div>
+<!-- Session C -->
+<div class="group flex items-center gap-md p-md bg-surface-container rounded-xl hover:bg-surface-container-high transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant group-hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">downhill_skiing</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-lg font-bold text-on-surface">Sesión C: Pierna</h4>
+<p class="font-body-md text-on-surface-variant truncate">Quads, Hams & Calves</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-data-mono text-data-mono text-on-surface">7 Ex.</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">SAT</span>
+</div>
+</div>
+<!-- Empty State / Add Action -->
+<button class="flex items-center justify-center gap-sm p-md bg-surface-container border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant active:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-md">add_circle</span>
+<span class="font-label-caps">ADD CUSTOM SESSION</span>
+</button>
+</div>
+</section>
+</div>
+<script>
+  // Simple interaction for the Start Workout button
+  document.getElementById('startWorkout')?.addEventListener('click', function() {
+    const btn = this;
+    const originalContent = btn.innerHTML;
+    
+    // Feedback animation
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> LOADING...';
+    btn.classList.add('bg-primary-fixed-dim');
+    
+    setTimeout(() => {
+      // Simulate navigation or session start
+      alert('Workout Session Initialized. Focus on the eccentric!');
+      btn.innerHTML = originalContent;
+      btn.classList.remove('bg-primary-fixed-dim');
+    }, 800);
+  });
+
+  // Add subtle parallax effect to hero on scroll
+  window.addEventListener('scroll', () => {
+    const heroImg = document.querySelector('section img');
+    if (heroImg) {
+      const scroll = window.scrollY;
+      heroImg.style.transform = `translateY(${scroll * 0.1}px)`;
+    }
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.5)]" data-active-classes="text-primary-fixed"><div class="flex items-center justify-around h-16"><a aria-current="page" class="flex flex-col items-center gap-xs transition-colors text-primary-fixed" data-path="dashboard" href="#"><span class="material-symbols-outlined">dashboard</span><span class="font-label-caps text-[10px]">DASHBOARD</span></a><a class="flex flex-col items-center gap-xs text-on-surface-variant hover:text-primary-fixed transition-colors" data-path="routine" href="#"><span class="material-symbols-outlined">format_list_bulleted</span><span class="font-label-caps text-[10px]">ROUTINE</span></a><a class="flex flex-col items-center gap-xs text-on-surface-variant hover:text-primary-fixed transition-colors" data-path="exercises" href="#"><span class="material-symbols-outlined">database</span><span class="font-label-caps text-[10px]">EXERCISES</span></a><a class="flex flex-col items-center gap-xs text-on-surface-variant hover:text-primary-fixed transition-colors" data-path="profile" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-caps text-[10px]">PROFILE</span></a></div></nav></body></html>

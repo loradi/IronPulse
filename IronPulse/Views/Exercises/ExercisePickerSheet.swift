@@ -37,9 +37,10 @@ struct ExercisePickerSheet: View {
                         GIFImageView(
                             localName: exercise.gifFileName,
                             remoteURL: exercise.gifRemoteURLString.flatMap(URL.init(string:)),
-                            contentMode: .fill
+                            contentMode: .fit
                         )
                         .frame(width: 56, height: 44)
+                        .background(Color.ironCardElevated)
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
 
                         VStack(alignment: .leading, spacing: 4) {

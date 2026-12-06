@@ -5942,5 +5942,165 @@
       "en": "If you feel tension in your neck before your abs, it's a sign you're pulling with your hands behind your head instead of letting your rectus abdominis initiate the movement.",
       "fr": "Si vous sentez une tension dans la nuque avant les abdominaux, c'est le signe que vous tirez avec les mains derrière la tête au lieu de laisser le grand droit initier le mouvement."
     }
+  },
+  {
+    "id": "home_bw_sentadilla",
+    "muscleGroup": "legs",
+    "secondaryMuscles": ["glutes", "core"],
+    "equipment": "bodyweight",
+    "gifFileName": "",
+    "gifRemoteURLString": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+    "isCompound": true,
+    "name": { "es": "Sentadilla con peso corporal", "en": "Bodyweight squat", "fr": "Squat au poids du corps" },
+    "instructions": {
+      "es": ["Coloca los pies al ancho de los hombros.", "Lleva la cadera hacia atrás y baja con el pecho erguido.", "Empuja el suelo para volver a ponerte de pie."],
+      "en": ["Stand with your feet shoulder-width apart.", "Send your hips back and lower with your chest tall.", "Push through the floor to stand back up."],
+      "fr": ["Placez les pieds à la largeur des épaules.", "Reculez les hanches et descendez en gardant le buste droit.", "Poussez dans le sol pour revenir debout."]
+    }
+  },
+  {
+    "id": "home_bw_zancada_inversa",
+    "muscleGroup": "legs",
+    "secondaryMuscles": ["glutes", "core"],
+    "equipment": "bodyweight",
+    "gifFileName": "",
+    "gifRemoteURLString": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crossover_Reverse_Lunge/0.jpg",
+    "isCompound": true,
+    "name": { "es": "Zancada inversa", "en": "Reverse lunge", "fr": "Fente arrière" },
+    "instructions": {
+      "es": ["Da un paso largo hacia atrás.", "Baja ambas rodillas de forma controlada.", "Empuja con el pie delantero para volver al inicio."],
+      "en": ["Take a long step backward.", "Lower both knees with control.", "Drive through the front foot to return to the start."],
+      "fr": ["Faites un grand pas vers l'arrière.", "Descendez les deux genoux avec contrôle.", "Poussez dans le pied avant pour revenir au départ."]
+    }
+  },
+  {
+    "id": "home_bw_sentadilla_bulgara",
+    "muscleGroup": "legs",
+    "secondaryMuscles": ["glutes", "core"],
+    "equipment": "bodyweight",
+    "gifFileName": "home_bw_sentadilla_bulgara.png",
+    "isCompound": true,
+    "name": { "es": "Sentadilla búlgara", "en": "Bulgarian split squat", "fr": "Squat bulgare" },
+    "instructions": {
+      "es": ["Apoya el empeine trasero en una silla estable.", "Baja la rodilla trasera hacia el suelo.", "Sube presionando el pie delantero sin perder el equilibrio."],
+      "en": ["Rest the rear foot on a stable chair.", "Lower the rear knee toward the floor.", "Press through the front foot to stand while keeping your balance."],
+      "fr": ["Posez le dessus du pied arrière sur une chaise stable.", "Descendez le genou arrière vers le sol.", "Poussez dans le pied avant pour remonter en gardant l'équilibre."]
+    }
+  },
+  {
+    "id": "home_bw_step_up",
+    "muscleGroup": "legs",
+    "secondaryMuscles": ["glutes", "core"],
+    "equipment": "bodyweight",
+    "gifFileName": "",
+    "gifRemoteURLString": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Step-up_with_Knee_Raise/0.jpg",
+    "isCompound": true,
+    "name": { "es": "Subida a escalón", "en": "Step-up", "fr": "Montée sur marche" },
+    "instructions": {
+      "es": ["Usa un escalón o banco estable.", "Apoya todo el pie y sube sin impulsarte con la pierna de atrás.", "Baja lento y alterna la pierna que lidera."],
+      "en": ["Use a stable step or bench.", "Place your full foot down and step up without pushing off the rear leg.", "Lower slowly and alternate the leading leg."],
+      "fr": ["Utilisez une marche ou un banc stable.", "Posez tout le pied et montez sans pousser avec la jambe arrière.", "Redescendez lentement et alternez la jambe qui mène."]
+    }
+  },
+  {
+    "id": "home_bw_sentadilla_isometrica_pared",
+    "muscleGroup": "legs",
+    "secondaryMuscles": ["core"],
+    "equipment": "bodyweight",
+    "gifFileName": "home_bw_sentadilla_isometrica_pared.png",
+    "isCompound": false,
+    "name": { "es": "Sentadilla isométrica en pared", "en": "Wall sit", "fr": "Chaise contre le mur" },
+    "instructions": {
+      "es": ["Apoya la espalda en una pared y deslízate hacia abajo.", "Mantén rodillas y caderas cerca de 90 grados.", "Respira de forma constante mientras sostienes la posición."],
+      "en": ["Lean your back on a wall and slide down.", "Keep knees and hips close to 90 degrees.", "Breathe steadily while holding the position."],
+      "fr": ["Appuyez votre dos contre un mur et glissez vers le bas.", "Gardez les genoux et les hanches près de 90 degrés.", "Respirez régulièrement pendant le maintien."]
+    }
+  },
+  {
+    "id": "home_bw_puente_gluteos",
+    "muscleGroup": "glutes",
+    "secondaryMuscles": ["legs", "core"],
+    "equipment": "bodyweight",
+    "gifFileName": "",
+    "gifRemoteURLString": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt_Lift_Bridge/0.jpg",
+    "isCompound": true,
+    "name": { "es": "Puente de glúteos", "en": "Glute bridge", "fr": "Pont fessier" },
+    "instructions": {
+      "es": ["Acuéstate boca arriba con los pies cerca de los glúteos.", "Aprieta los glúteos y eleva la cadera.", "Baja despacio sin perder la tensión."],
+      "en": ["Lie on your back with your feet close to your glutes.", "Squeeze your glutes and raise your hips.", "Lower slowly without losing tension."],
+      "fr": ["Allongez-vous sur le dos, les pieds près des fessiers.", "Contractez les fessiers et montez les hanches.", "Redescendez lentement sans perdre la tension."]
+    }
+  },
+  {
+    "id": "home_bw_elevacion_talones",
+    "muscleGroup": "calves",
+    "secondaryMuscles": ["legs"],
+    "equipment": "bodyweight",
+    "gifFileName": "home_bw_elevacion_talones.png",
+    "isCompound": false,
+    "name": { "es": "Elevación de talones", "en": "Standing calf raise", "fr": "Élévation des mollets debout" },
+    "instructions": {
+      "es": ["Ponte de pie con los pies paralelos.", "Eleva los talones hasta quedar sobre las puntas.", "Baja lento hasta apoyar todo el pie."],
+      "en": ["Stand with your feet parallel.", "Raise your heels until you are on the balls of your feet.", "Lower slowly until your full foot is down."],
+      "fr": ["Tenez-vous debout, pieds parallèles.", "Montez les talons jusqu'à être sur la pointe des pieds.", "Redescendez lentement jusqu'à poser tout le pied."]
+    }
+  },
+  {
+    "id": "home_bw_flexion_pica",
+    "muscleGroup": "shoulders",
+    "secondaryMuscles": ["triceps", "chest"],
+    "equipment": "bodyweight",
+    "gifFileName": "home_bw_flexion_pica.png",
+    "isCompound": true,
+    "name": { "es": "Flexión pica", "en": "Pike push-up", "fr": "Pompe en pike" },
+    "instructions": {
+      "es": ["Forma una V invertida con caderas altas.", "Flexiona los codos y lleva la cabeza hacia el suelo.", "Empuja hasta extender los brazos sin encoger los hombros."],
+      "en": ["Form an inverted V with your hips high.", "Bend your elbows and lower your head toward the floor.", "Press back up without shrugging your shoulders."],
+      "fr": ["Formez un V inversé avec les hanches hautes.", "Fléchissez les coudes et descendez la tête vers le sol.", "Repoussez sans hausser les épaules."]
+    }
+  },
+  {
+    "id": "home_bw_flexion_declinada",
+    "muscleGroup": "chest",
+    "secondaryMuscles": ["shoulders", "triceps", "core"],
+    "equipment": "bodyweight",
+    "gifFileName": "",
+    "gifRemoteURLString": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/0.jpg",
+    "isCompound": true,
+    "name": { "es": "Flexión declinada", "en": "Decline push-up", "fr": "Pompe déclinée" },
+    "instructions": {
+      "es": ["Apoya los pies sobre una superficie estable.", "Baja el pecho entre las manos manteniendo el cuerpo recto.", "Empuja el suelo para volver sin dejar caer la cadera."],
+      "en": ["Rest your feet on a stable surface.", "Lower your chest between your hands while keeping a straight body.", "Press the floor away without letting your hips drop."],
+      "fr": ["Posez les pieds sur une surface stable.", "Descendez la poitrine entre les mains en gardant le corps aligné.", "Repoussez le sol sans laisser les hanches tomber."]
+    }
+  },
+  {
+    "id": "home_bw_remo_mesa",
+    "muscleGroup": "back",
+    "secondaryMuscles": ["biceps", "core"],
+    "equipment": "bodyweight",
+    "gifFileName": "",
+    "gifRemoteURLString": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+    "isCompound": true,
+    "name": { "es": "Remo invertido bajo mesa", "en": "Table inverted row", "fr": "Rowing inversé sous table" },
+    "instructions": {
+      "es": ["Usa una mesa firme y segura para sujetarte por debajo.", "Mantén el cuerpo recto y lleva el pecho hacia el borde.", "Desciende controlado sin relajar los hombros."],
+      "en": ["Use a sturdy, safe table to grip from underneath.", "Keep your body straight and pull your chest toward the edge.", "Lower with control without relaxing your shoulders."],
+      "fr": ["Utilisez une table solide et sûre à saisir par dessous.", "Gardez le corps droit et tirez la poitrine vers le bord.", "Redescendez avec contrôle sans relâcher les épaules."]
+    }
+  },
+  {
+    "id": "home_bw_curl_toalla",
+    "muscleGroup": "biceps",
+    "secondaryMuscles": ["arms"],
+    "equipment": "bodyweight",
+    "gifFileName": "home_bw_curl_toalla.png",
+    "isCompound": false,
+    "name": { "es": "Curl isométrico con toalla", "en": "Towel isometric curl", "fr": "Curl isométrique avec serviette" },
+    "instructions": {
+      "es": ["Pisa el centro de una toalla resistente y toma ambos extremos.", "Intenta hacer un curl mientras los pies mantienen la toalla fija.", "Sostén la tensión sin encoger los hombros."],
+      "en": ["Stand on the center of a sturdy towel and hold both ends.", "Try to curl upward while your feet keep the towel fixed.", "Hold the tension without shrugging your shoulders."],
+      "fr": ["Marchez sur le centre d'une serviette solide et tenez les deux extrémités.", "Essayez de faire un curl pendant que les pieds maintiennent la serviette.", "Gardez la tension sans hausser les épaules."]
+    }
   }
 ]

@@ -133,6 +133,8 @@ final class SetLog {
     var restSeconds: Int
     var targetRepsMin: Int
     var targetRepsMax: Int
+    var suggestedWeightKg: Double?
+    var repsInReserve: Int?
     var isCompleted: Bool
     var timestamp: Date
     var session: WorkoutLog?
@@ -146,6 +148,8 @@ final class SetLog {
         restSeconds: Int,
         targetRepsMin: Int,
         targetRepsMax: Int,
+        suggestedWeightKg: Double? = nil,
+        repsInReserve: Int? = nil,
         isCompleted: Bool = false,
         timestamp: Date = Date(),
         session: WorkoutLog? = nil
@@ -158,6 +162,8 @@ final class SetLog {
         self.restSeconds = restSeconds
         self.targetRepsMin = targetRepsMin
         self.targetRepsMax = targetRepsMax
+        self.suggestedWeightKg = suggestedWeightKg
+        self.repsInReserve = repsInReserve
         self.isCompleted = isCompleted
         self.timestamp = timestamp
         self.session = session

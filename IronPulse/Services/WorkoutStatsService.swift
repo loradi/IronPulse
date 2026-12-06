@@ -90,6 +90,25 @@ enum WorkoutStatsService {
         return result
     }
 
+    static func personalRecordExerciseIDs(for log: WorkoutLog, against previousLogs: [WorkoutLog]) -> Set<String> {
+        let previousBest = bestWeightsByExercise(in: previousLogs.filter { $0.id != log.id })
+        let currentBest = bestWeightsByExercise(in: [log])
+        return Set(currentBest.compactMap { exerciseID, weight in
+            guard let previous = previousBest[exerciseID], weight > previous else { return nil }
+            return exerciseID
+        })
+    }
+
+    private static func bestWeightsByExercise(in logs: [WorkoutLog]) -> [String: Double] {
+        var best: [String: Double] = [:]
+        for log in finishedLogs(logs) {
+            for set in log.completedSets where set.isCompleted && set.weightKg > 0 {
+                best[set.exerciseId] = max(best[set.exerciseId] ?? 0, set.weightKg)
+            }
+        }
+        return best
+    }
+
     enum WeekdayStatus: Equatable {
         case notScheduled
         case pending

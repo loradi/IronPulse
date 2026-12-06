@@ -13,12 +13,14 @@ import UserNotifications
 struct IronPulseApp: App {
     init() {
         UNUserNotificationCenter.current().delegate = RestNotificationDelegate.shared
+        WatchLanguageSync.shared.activate(language: AppLanguage.current.rawValue)
     }
 
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             UserProfile.self,
             HealthSnapshot.self,
+            HealthWorkout.self,
             Exercise.self,
             WorkoutRoutine.self,
             RoutineDay.self,
@@ -39,13 +41,20 @@ struct IronPulseApp: App {
 
     @AppStorage("appLanguage") private var appLanguageRaw: String = AppLanguage.current.rawValue
     @AppStorage("unitSystem") private var unitSystemRaw: String = UnitSystem.metric.rawValue
+    @AppStorage("appearancePreference") private var appearanceRaw: String = AppearancePreference.system.rawValue
+
+    private var appearance: AppearancePreference {
+        AppearancePreference(rawValue: appearanceRaw) ?? .system
+    }
 
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .id(appLanguageRaw + unitSystemRaw)
                 .environment(\.locale, (AppLanguage(rawValue: appLanguageRaw) ?? .spanish).locale)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(appearance.colorScheme)
+                .onChange(of: appLanguageRaw) { _, language in
+                    WatchLanguageSync.shared.send(language: language)
+                }
         }
         .modelContainer(sharedModelContainer)
     }

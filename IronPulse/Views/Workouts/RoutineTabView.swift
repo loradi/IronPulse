@@ -6,6 +6,7 @@ struct RoutineTabView: View {
     @Query private var catalog: [Exercise]
     @Bindable var profile: UserProfile
     @State private var activeLog: WorkoutLog?
+    @State private var routineToEdit: WorkoutRoutine?
     @State private var pendingAction: PendingRoutineAction?
     @State private var isShowingManualBuilder = false
 
@@ -22,7 +23,13 @@ struct RoutineTabView: View {
         ScrollView {
             VStack(spacing: 16) {
                 if let active = profile.activeRoutine {
-                    RoutineCard(routine: active, todaysCompletedLog: todaysCompletedLog, onStartDay: startWorkout)
+                    RoutineCard(
+                        routine: active,
+                        profile: profile,
+                        todaysCompletedLog: todaysCompletedLog,
+                        onStartDay: startWorkout,
+                        onEdit: { routineToEdit = active }
+                    )
                 } else {
                     ContentUnavailableView(
                         "Sin rutina activa",
@@ -63,6 +70,9 @@ struct RoutineTabView: View {
         }
         .navigationDestination(isPresented: $isShowingManualBuilder) {
             RoutineBuilderView(profile: profile)
+        }
+        .navigationDestination(item: $routineToEdit) { routine in
+            RoutineBuilderView(profile: profile, routineToEdit: routine)
         }
         .confirmationDialog(
             replaceRoutineTitle,
@@ -135,13 +145,16 @@ struct RoutineTabView: View {
             return
         }
         activeLog = WorkoutLogGenerator.startSession(for: day, routineName: routine.name, profile: profile, in: modelContext)
+        WatchWorkoutLauncher.startStrengthWorkout()
     }
 }
 
 private struct RoutineCard: View {
     let routine: WorkoutRoutine
+    let profile: UserProfile
     let todaysCompletedLog: WorkoutLog?
     let onStartDay: (RoutineDay) -> Void
+    let onEdit: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -150,14 +163,21 @@ private struct RoutineCard: View {
                 Text("\(diasLabel(routine.days.count)) · \(routine.splitType.displayName)")
                     .font(.wwCaption)
                     .foregroundStyle(Color.ironTextSecondary)
+                Text(routinePlanTitle)
+                    .font(.wwCaption)
+                    .foregroundStyle(Color.ironTextSecondary)
             }
+
+            Button(editRoutineLabel, action: onEdit)
+                .font(.wwLabelCaps)
+                .foregroundStyle(Color.ironAccent)
 
             ForEach(routine.days.sorted { $0.dayNumber < $1.dayNumber }) { day in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
                         Text(day.title).font(.wwBody).bold()
                         Spacer()
-                        Button(isTodayCompleted(day) ? viewSummaryLabel : "Empezar") { onStartDay(day) }
+                        Button(isTodayCompleted(day) ? viewSummaryLabel : startLabel) { onStartDay(day) }
                             .font(.wwLabelCaps)
                             .foregroundStyle(Color.ironAccent)
                     }
@@ -190,6 +210,28 @@ private struct RoutineCard: View {
 
     private var viewSummaryLabel: String {
         String(localized: "dashboard.view_summary", defaultValue: "Ver resumen", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var startLabel: String {
+        String(localized: "Empezar", defaultValue: "Empezar", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var editRoutineLabel: String {
+        String(localized: "routine_tab.edit", defaultValue: "Editar rutina", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var routinePlanTitle: String {
+        String(
+            format: String(
+                localized: "routine_tab.plan_summary",
+                defaultValue: "%lld min · %@",
+                bundle: AppLanguage.current.bundle,
+                locale: AppLanguage.current.locale
+            ),
+            locale: AppLanguage.current.locale,
+            profile.workoutDurationMinutes,
+            profile.preferredEquipment.map(\.displayName).joined(separator: ", ")
+        )
     }
 }
 

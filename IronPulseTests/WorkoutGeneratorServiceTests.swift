@@ -40,7 +40,8 @@ struct WorkoutGeneratorServiceTests {
         _ id: String,
         _ name: String,
         _ group: MuscleGroup,
-        compound: Bool
+        compound: Bool,
+        equipment: EquipmentType = .barbell
     ) -> Exercise {
         Exercise(
             id: id,
@@ -48,7 +49,7 @@ struct WorkoutGeneratorServiceTests {
             nameEn: name,
             nameFr: name,
             muscleGroup: group,
-            equipment: .barbell,
+            equipment: equipment,
             isCompound: compound,
             instructionsEs: ["Paso uno."],
             instructionsEn: ["Paso uno."],
@@ -220,6 +221,23 @@ struct WorkoutGeneratorServiceTests {
         )
         #expect(routine.days.count == 4)
         #expect(routine.days.allSatisfy { $0.exercises.isEmpty })
+    }
+
+    @Test func respetaElEquipoExcluidoYLaDuracionDelPerfil() {
+        let profile = makeProfile(level: .advanced, days: 1)
+        profile.preferredEquipment = [.bodyweight]
+        profile.workoutDurationMinutes = 25
+        let catalog = [
+            makeExercise("body-chest", "Flexiones", .chest, compound: true, equipment: .bodyweight),
+            makeExercise("body-back", "Remo invertido", .back, compound: true, equipment: .bodyweight),
+            makeExercise("body-legs", "Sentadilla", .legs, compound: true, equipment: .bodyweight),
+            makeExercise("barbell-chest", "Press plano", .chest, compound: true)
+        ]
+
+        let routine = WorkoutGeneratorService.generateRoutine(for: profile, catalog: catalog)
+        let exercises = routine.days.flatMap(\.exercises)
+        #expect(exercises.allSatisfy { $0.exercise.equipment == .bodyweight })
+        #expect(exercises.count <= 3)
     }
 
     @Test func todosLosGruposDelTemplateAparecenConElCatalogoReal() throws {

@@ -165,7 +165,7 @@ struct SmartAssistantSheet: View {
     }
 
     private var permissionDeniedLabel: String {
-        String(localized: "smart_assistant.camera_permission_denied", defaultValue: "Watt + Weight necesita acceso a la camara para el Asistente Inteligente.", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+        String(localized: "smart_assistant.camera_permission_denied", defaultValue: "Iron Pulse necesita acceso a la camara para el Asistente Inteligente.", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
     }
 
     private var openSettingsLabel: String {

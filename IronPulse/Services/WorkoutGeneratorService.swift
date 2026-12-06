@@ -90,19 +90,32 @@ enum WorkoutGeneratorService {
         }
     }
 
-    static func exercisesPerDay(for level: ExperienceLevel) -> Int {
+    static func exercisesPerDay(for level: ExperienceLevel, durationMinutes: Int = 45) -> Int {
+        let maximumByExperience: Int
         switch level {
-        case .beginner: return 4
-        case .intermediate: return 5
-        case .advanced: return 6
+        case .beginner: maximumByExperience = 4
+        case .intermediate: maximumByExperience = 5
+        case .advanced: maximumByExperience = 6
         }
+
+        let targetByDuration: Int
+        switch durationMinutes {
+        case ..<30: targetByDuration = 3
+        case 30..<45: targetByDuration = 4
+        case 45..<60: targetByDuration = 5
+        default: targetByDuration = 6
+        }
+        return min(maximumByExperience, targetByDuration)
     }
 
     static func generateRoutine(for profile: UserProfile, catalog: [Exercise], today: Weekday = Weekday.today()) -> WorkoutRoutine {
         let split = splitType(for: profile.workoutDaysPerWeek)
         let templates = dayTemplates(split: split, dayCount: profile.workoutDaysPerWeek)
         let plan = prescription(goal: profile.primaryGoal, level: profile.experienceLevel)
-        let perDay = exercisesPerDay(for: profile.experienceLevel)
+        let perDay = exercisesPerDay(
+            for: profile.experienceLevel,
+            durationMinutes: profile.workoutDurationMinutes
+        )
         let weekdays = weekdaysForCount(templates.count, startingFrom: today)
 
         let routine = WorkoutRoutine(
@@ -113,7 +126,7 @@ enum WorkoutGeneratorService {
         )
 
         for (index, template) in templates.enumerated() {
-            let picked = selectExercises(for: template, from: catalog, limit: perDay)
+            let picked = selectExercises(for: template, from: catalog, profile: profile, limit: perDay)
             let day = RoutineDay(dayNumber: index + 1, title: template.title, weekday: weekdays[index])
 
             // Solo se asigna el lado "coleccion" de cada relacion: SwiftData completa
@@ -141,13 +154,28 @@ enum WorkoutGeneratorService {
     private static func selectExercises(
         for template: DayTemplate,
         from catalog: [Exercise],
+        profile: UserProfile,
         limit: Int
     ) -> [Exercise] {
         // Round-robin por grupo muscular: sin esto, un grupo sin ejercicios
         // compuestos (ej. biceps, core) nunca entra al dia porque el cupo
         // se llena antes con compuestos de otros grupos.
+        let allowedEquipment = Set(profile.preferredEquipment)
+        let allowsEverything = allowedEquipment.isEmpty || allowedEquipment.contains(.fullGym)
+        let excludedIDs = Set(profile.excludedExerciseIDs)
+        let favoriteIDs = Set(profile.favoriteExerciseIDs)
+
+        let eligible = catalog.filter { exercise in
+            !excludedIDs.contains(exercise.id)
+                && (allowsEverything || allowedEquipment.contains(exercise.equipment))
+        }
+
         let pools = template.muscleGroups.map { group in
-            catalog.filter { $0.muscleGroup == group }.shuffled()
+            let exercises = eligible
+                .filter { $0.muscleGroup == group }
+                .shuffled()
+            return exercises.filter { favoriteIDs.contains($0.id) }
+                + exercises.filter { !favoriteIDs.contains($0.id) }
         }
 
         var picked: [Exercise] = []

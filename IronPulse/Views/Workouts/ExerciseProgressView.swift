@@ -29,9 +29,9 @@ struct ExerciseProgressView: View {
                     )
                 } else {
                     Chart(displayPoints, id: \.date) { point in
-                        LineMark(x: .value("Fecha", point.date), y: .value("Peso maximo", point.displayWeight))
+                        LineMark(x: .value(dateAxisLabel, point.date), y: .value(maxWeightAxisLabel, point.displayWeight))
                             .foregroundStyle(Color.ironAccent)
-                        PointMark(x: .value("Fecha", point.date), y: .value("Peso maximo", point.displayWeight))
+                        PointMark(x: .value(dateAxisLabel, point.date), y: .value(maxWeightAxisLabel, point.displayWeight))
                             .foregroundStyle(Color.ironAccent)
                     }
                     .frame(height: 220)
@@ -49,6 +49,14 @@ struct ExerciseProgressView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+    }
+
+    private var dateAxisLabel: String {
+        String(localized: "Fecha", defaultValue: "Fecha", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var maxWeightAxisLabel: String {
+        String(localized: "Peso maximo", defaultValue: "Peso máximo", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
     }
 }
 

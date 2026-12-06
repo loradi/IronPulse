@@ -6,8 +6,10 @@ public struct GIFImageView: View {
     private let localName: String?
     private let remoteURL: URL?
     private let contentMode: ContentMode
+    private let onLoadResult: ((Bool) -> Void)?
 
     @State private var state: LoadState = .loading
+    @State private var retryToken = 0
 
     private enum LoadState {
         case loading
@@ -15,10 +17,16 @@ public struct GIFImageView: View {
         case failed
     }
 
-    public init(localName: String? = nil, remoteURL: URL? = nil, contentMode: ContentMode = .fit) {
+    public init(
+        localName: String? = nil,
+        remoteURL: URL? = nil,
+        contentMode: ContentMode = .fit,
+        onLoadResult: ((Bool) -> Void)? = nil
+    ) {
         self.localName = localName
         self.remoteURL = remoteURL
         self.contentMode = contentMode
+        self.onLoadResult = onLoadResult
     }
 
     public var body: some View {
@@ -31,11 +39,19 @@ public struct GIFImageView: View {
             case .loaded(let fileURL):
                 _GIFPlayerRepresentable(url: fileURL, contentMode: contentMode)
             case .failed:
-                Image(systemName: "photo")
-                    .foregroundStyle(.secondary)
+                Button {
+                    state = .loading
+                    retryToken += 1
+                } label: {
+                    Image(systemName: "arrow.clockwise")
+                        .font(.wwTitle3)
+                        .foregroundStyle(Color.ironTextSecondary)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .accessibilityLabel(Text(retryTitle))
             }
         }
-        .task(id: taskID) {
+        .task(id: "\(taskID)|\(retryToken)") {
             await resolveSource()
         }
     }
@@ -44,19 +60,27 @@ public struct GIFImageView: View {
         "\(localName ?? "")|\(remoteURL?.absoluteString ?? "")"
     }
 
+    private var retryTitle: String {
+        String(localized: "exercise.media_retry", defaultValue: "Volver a cargar la demostración", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
     private func resolveSource() async {
         if let bundleURL = Self.bundleURL(for: localName) {
             state = .loaded(bundleURL)
+            onLoadResult?(true)
             return
         }
         guard let remoteURL else {
             state = .failed
+            onLoadResult?(false)
             return
         }
         do {
             state = .loaded(try await Self.cachedFileURL(for: remoteURL))
+            onLoadResult?(true)
         } catch {
             state = .failed
+            onLoadResult?(false)
         }
     }
 

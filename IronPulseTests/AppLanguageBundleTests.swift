@@ -40,4 +40,22 @@ final class AppLanguageBundleTests: XCTestCase {
         )
         XCTAssertTrue(result.contains("days"), "Se esperaba 'days' en el resultado, se obtuvo: \(result)")
     }
+
+    func testEmpezarSeTraduceEnIdiomasSoportados() {
+        let english = String(
+            localized: "Empezar",
+            defaultValue: "Empezar",
+            bundle: AppLanguage.english.bundle,
+            locale: AppLanguage.english.locale
+        )
+        let french = String(
+            localized: "Empezar",
+            defaultValue: "Empezar",
+            bundle: AppLanguage.french.bundle,
+            locale: AppLanguage.french.locale
+        )
+
+        XCTAssertEqual(english, "Start")
+        XCTAssertEqual(french, "Commencer")
+    }
 }

@@ -75,8 +75,6 @@ struct ExerciseSeedDTO: Codable {
 
 enum ExerciseDatabaseSeeder {
     static func seedIfNeeded(context: ModelContext) {
-        let count = (try? context.fetchCount(FetchDescriptor<Exercise>())) ?? 0
-        guard count == 0 else { return }
         guard let url = Bundle.main.url(forResource: "ExercisesSeed", withExtension: "json") else {
             assertionFailure("ExercisesSeed.json missing from bundle")
             return
@@ -84,7 +82,30 @@ enum ExerciseDatabaseSeeder {
         do {
             let data = try Data(contentsOf: url)
             let seedDTOs = try JSONDecoder().decode([ExerciseSeedDTO].self, from: data)
-            seedDTOs.forEach { context.insert($0.toModel()) }
+            let existingExercises = try context.fetch(FetchDescriptor<Exercise>())
+            let existingByID = Dictionary(uniqueKeysWithValues: existingExercises.map { ($0.id, $0) })
+            var hasChanges = false
+
+            for seed in seedDTOs {
+                if let exercise = existingByID[seed.id] {
+                    // The exercise IDs are stable. Keep the user's workouts intact while allowing
+                    // media corrections and additions from the bundled catalogue to reach them.
+                    guard !exercise.isCustom else { continue }
+                    if exercise.gifFileName != seed.gifFileName {
+                        exercise.gifFileName = seed.gifFileName
+                        hasChanges = true
+                    }
+                    if exercise.gifRemoteURLString != seed.gifRemoteURLString {
+                        exercise.gifRemoteURLString = seed.gifRemoteURLString
+                        hasChanges = true
+                    }
+                } else {
+                    context.insert(seed.toModel())
+                    hasChanges = true
+                }
+            }
+
+            guard hasChanges else { return }
             try context.save()
         } catch {
             assertionFailure("Failed to seed exercises: \(error)")

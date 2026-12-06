@@ -11,7 +11,7 @@ enum WorkoutLogGenerator {
         profile: UserProfile,
         in context: ModelContext
     ) -> WorkoutLog {
-        let previousWeights = WorkoutStatsService.mostRecentWeights(in: profile.workoutLogs)
+        let previousWeights = WorkoutProgressionService.suggestedWeights(in: profile.workoutLogs)
         let log = generate(for: day, routineName: routineName, profile: profile, previousWeights: previousWeights)
         context.insert(log)
         try? context.save()
@@ -40,7 +40,8 @@ enum WorkoutLogGenerator {
                     repsCompleted: routineExercise.targetRepsMin,
                     restSeconds: routineExercise.restSeconds,
                     targetRepsMin: routineExercise.targetRepsMin,
-                    targetRepsMax: routineExercise.targetRepsMax
+                    targetRepsMax: routineExercise.targetRepsMax,
+                    suggestedWeightKg: previousWeights[routineExercise.exercise.id]
                 )
                 log.completedSets.append(setLog)
                 setIndex += 1

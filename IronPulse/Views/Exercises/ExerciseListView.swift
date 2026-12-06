@@ -3,6 +3,7 @@ import SwiftData
 
 struct ExerciseListView: View {
     @Query private var exercises: [Exercise]
+    let profile: UserProfile?
     @State private var searchText: String = ""
     @State private var selectedMuscleGroup: MuscleGroup?
     @State private var selectedEquipment: EquipmentType?
@@ -32,15 +33,16 @@ struct ExerciseListView: View {
     var body: some View {
         List(filtered) { exercise in
             NavigationLink {
-                ExerciseDetailView(exercise: exercise)
+                ExerciseDetailView(exercise: exercise, profile: profile)
             } label: {
                 HStack(spacing: 12) {
                     GIFImageView(
                         localName: exercise.gifFileName,
                         remoteURL: exercise.gifRemoteURLString.flatMap(URL.init(string:)),
-                        contentMode: .fill
+                        contentMode: .fit
                     )
                     .frame(width: 72, height: 56)
+                    .background(Color.ironCardElevated)
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
 
                     VStack(alignment: .leading, spacing: 6) {
@@ -90,7 +92,7 @@ struct ExerciseListView: View {
                         .resizable()
                         .frame(width: 28, height: 28)
                         .clipShape(Circle())
-                    Text("Watt + Weight").font(.wwHeadline)
+                    Text("Iron Pulse").font(.wwHeadline)
                 }
             }
         }
@@ -139,14 +141,19 @@ private struct FilterChip: View {
 
 struct ExerciseDetailView: View {
     let exercise: Exercise
+    let profile: UserProfile?
+
+    init(exercise: Exercise, profile: UserProfile? = nil) {
+        self.exercise = exercise
+        self.profile = profile
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                GIFImageView(
+                ExerciseDemoView(
                     localName: exercise.gifFileName,
-                    remoteURL: exercise.gifRemoteURLString.flatMap(URL.init(string:)),
-                    contentMode: .fill
+                    remoteURL: exercise.gifRemoteURLString.flatMap(URL.init(string:))
                 )
                 .frame(maxWidth: .infinity)
                 .frame(height: 220)
@@ -158,6 +165,31 @@ struct ExerciseDetailView: View {
                     }
                     if exercise.isCompound {
                         TagBadge(text: String(localized: "exercise.compound_badge", defaultValue: "Compound", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale))
+                    }
+                }
+
+                if let profile {
+                    HStack(spacing: Spacing.sm) {
+                        Button {
+                            toggleFavorite(for: profile)
+                        } label: {
+                            Label(
+                                isFavorite(profile) ? favoriteRemoveTitle : favoriteAddTitle,
+                                systemImage: isFavorite(profile) ? "heart.fill" : "heart"
+                            )
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(Color.ironAccent)
+
+                        Button {
+                            toggleExcluded(for: profile)
+                        } label: {
+                            Label(
+                                isExcluded(profile) ? excludeRemoveTitle : excludeAddTitle,
+                                systemImage: isExcluded(profile) ? "checkmark.circle" : "minus.circle"
+                            )
+                        }
+                        .buttonStyle(.bordered)
                     }
                 }
 
@@ -181,7 +213,7 @@ struct ExerciseDetailView: View {
                     .foregroundStyle(Color.ironTextSecondary)
 
                 if !exercise.secondaryMuscles.isEmpty {
-                    Text("Tambien trabaja: \(exercise.secondaryMuscles.map(\.displayName).joined(separator: ", "))")
+                    Text(secondaryMusclesTitle(exercise.secondaryMuscles.map(\.displayName).joined(separator: ", ")))
                         .font(.wwCaption)
                         .foregroundStyle(Color.ironTextSecondary)
                 }
@@ -205,12 +237,57 @@ struct ExerciseDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
     }
+
+    private func isFavorite(_ profile: UserProfile) -> Bool {
+        profile.favoriteExerciseIDs.contains(exercise.id)
+    }
+
+    private func isExcluded(_ profile: UserProfile) -> Bool {
+        profile.excludedExerciseIDs.contains(exercise.id)
+    }
+
+    private func toggleFavorite(for profile: UserProfile) {
+        if isFavorite(profile) {
+            profile.favoriteExerciseIDs.removeAll { $0 == exercise.id }
+        } else {
+            profile.favoriteExerciseIDs.append(exercise.id)
+        }
+    }
+
+    private func toggleExcluded(for profile: UserProfile) {
+        if isExcluded(profile) {
+            profile.excludedExerciseIDs.removeAll { $0 == exercise.id }
+        } else {
+            profile.excludedExerciseIDs.append(exercise.id)
+        }
+    }
+
+    private var favoriteAddTitle: String {
+        String(localized: "exercise.favorite_add", defaultValue: "Favorito", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var favoriteRemoveTitle: String {
+        String(localized: "exercise.favorite_remove", defaultValue: "Quitar favorito", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var excludeAddTitle: String {
+        String(localized: "exercise.exclude_add", defaultValue: "No recomendar", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private var excludeRemoveTitle: String {
+        String(localized: "exercise.exclude_remove", defaultValue: "Volver a recomendar", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+    }
+
+    private func secondaryMusclesTitle(_ muscles: String) -> String {
+        let format = String(localized: "Tambien trabaja: %@", defaultValue: "Tambien trabaja: %@", bundle: AppLanguage.current.bundle, locale: AppLanguage.current.locale)
+        return String(format: format, locale: AppLanguage.current.locale, muscles)
+    }
 }
 
 struct ExerciseListView_Previews: PreviewProvider {
     static var previews: some View {
         NavigationStack {
-            ExerciseListView()
+            ExerciseListView(profile: nil)
         }
         .preferredColorScheme(.dark)
     }
